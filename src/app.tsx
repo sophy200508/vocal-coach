@@ -1,0 +1,82 @@
+import { useEffect, useState } from 'preact/hooks';
+import { registerSW } from 'virtual:pwa-register';
+import { useChemin } from './routeur';
+import { Icone } from './ui/icones';
+import { Accueil } from './ui/screens/Accueil';
+import { Coach } from './ui/screens/Coach';
+import { Groupe } from './ui/screens/Groupe';
+import { FicheEspace } from './ui/screens/FicheEspace';
+import { Progression } from './ui/screens/Progression';
+import { Parametres } from './ui/screens/Parametres';
+
+const ONGLETS = [
+  { chemin: '/', nom: 'Accueil', icone: Icone.accueil },
+  { chemin: '/coach', nom: 'Coach', icone: Icone.coach },
+  { chemin: '/entrainement', nom: 'Exercices', icone: Icone.entrainement },
+  { chemin: '/studio', nom: 'Studio', icone: Icone.studio },
+  { chemin: '/progression', nom: 'Progrès', icone: Icone.progression },
+];
+
+function ongletActif(chemin: string): string {
+  if (chemin.startsWith('/espace/')) {
+    const id = chemin.slice('/espace/'.length);
+    return id === 'chansons' || id === 'enregistrements' ? '/studio' : '/entrainement';
+  }
+  return chemin;
+}
+
+function Ecran({ chemin }: { chemin: string }) {
+  if (chemin === '/') return <Accueil />;
+  if (chemin === '/coach') return <Coach />;
+  if (chemin === '/entrainement') return <Groupe groupe="entrainement" />;
+  if (chemin === '/studio') return <Groupe groupe="studio" />;
+  if (chemin === '/progression') return <Progression />;
+  if (chemin === '/parametres') return <Parametres />;
+  if (chemin.startsWith('/espace/')) return <FicheEspace id={chemin.slice('/espace/'.length)} />;
+  return (
+    <div class="carte">
+      <h2>Page introuvable</h2>
+      <a class="bouton" href="#/">Revenir à l’accueil</a>
+    </div>
+  );
+}
+
+export function App() {
+  const chemin = useChemin();
+  const actif = ongletActif(chemin);
+  const [majPrete, setMajPrete] = useState<null | (() => void)>(null);
+
+  useEffect(() => {
+    const appliquer = registerSW({
+      onNeedRefresh: () => setMajPrete(() => () => void appliquer(true)),
+    });
+  }, []);
+
+  return (
+    <>
+      <header class="entete">
+        <span class="marque">Vocal Coach</span>
+        <a class="bouton-icone" href="#/parametres" aria-label="Paramètres" aria-current={chemin === '/parametres' ? 'page' : undefined}>
+          <Icone.reglages />
+        </a>
+      </header>
+      <main>
+        <Ecran chemin={chemin} />
+      </main>
+      {majPrete && (
+        <div class="bandeau" role="status">
+          <span>Une nouvelle version est prête.</span>
+          <button class="bouton principal" onClick={majPrete}>Mettre à jour</button>
+        </div>
+      )}
+      <nav class="onglets" aria-label="Navigation principale">
+        {ONGLETS.map((o) => (
+          <a key={o.chemin} href={`#${o.chemin}`} aria-current={actif === o.chemin ? 'page' : undefined}>
+            <o.icone />
+            {o.nom}
+          </a>
+        ))}
+      </nav>
+    </>
+  );
+}

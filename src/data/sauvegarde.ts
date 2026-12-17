@@ -1,0 +1,64 @@
+import { lireReglages, listerSeances, toutRemplacer } from './db';
+import type { Reglages, Sauvegarde, Seance } from './models';
+
+export async function exporter(): Promise<Sauvegarde> {
+  return {
+    format: 'vocal-coach-sauvegarde',
+    version: 1,
+    exporteLe: new Date().toISOString(),
+    reglages: await lireReglages(),
+    seances: await listerSeances(),
+  };
+}
+
+function estObjet(v: unknown): v is Record<string, unknown> {
+  return typeof v === 'object' && v !== null && !Array.isArray(v);
+}
+
+function seanceValide(v: unknown): v is Seance {
+  return (
+    estObjet(v) &&
+    typeof v.id === 'string' &&
+    typeof v.date === 'string' &&
+    !Number.isNaN(Date.parse(v.date)) &&
+    typeof v.espace === 'string' &&
+    typeof v.exercice === 'string' &&
+    typeof v.dureeS === 'number' &&
+    Number.isFinite(v.dureeS) &&
+    estObjet(v.mesures)
+  );
+}
+
+function reglagesValides(v: unknown): v is Reglages {
+  return estObjet(v) && typeof v.prenom === 'string' && typeof v.creeLe === 'string';
+}
+
+/** Vérifie un texte de sauvegarde. Lève une erreur lisible si le fichier n'est pas utilisable. */
+export function analyser(texte: string): Sauvegarde {
+  let brut: unknown;
+  try {
+    brut = JSON.parse(texte);
+  } catch {
+    throw new Error("Ce fichier n'est pas une sauvegarde Vocal Coach (JSON illisible).");
+  }
+  if (!estObjet(brut) || brut.format !== 'vocal-coach-sauvegarde') {
+    throw new Error("Ce fichier n'est pas une sauvegarde Vocal Coach.");
+  }
+  if (brut.version !== 1) {
+    throw new Error('Cette sauvegarde vient d’une version plus récente de l’application.');
+  }
+  if (brut.reglages !== null && !reglagesValides(brut.reglages)) {
+    throw new Error('Sauvegarde abîmée : réglages invalides.');
+  }
+  if (!Array.isArray(brut.seances) || !brut.seances.every(seanceValide)) {
+    throw new Error('Sauvegarde abîmée : séances invalides.');
+  }
+  return brut as unknown as Sauvegarde;
+}
+
+/** Remplace les données locales par celles de la sauvegarde. Renvoie le nombre de séances restaurées. */
+export async function importer(texte: string): Promise<number> {
+  const s = analyser(texte);
+  await toutRemplacer(s.reglages, s.seances);
+  return s.seances.length;
+}
