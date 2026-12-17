@@ -1,0 +1,13 @@
+node_modules
+dist
+dev-dist
+*.log
+test-results
+# Jamais d'enregistrements ni de sauvegardes personnelles dans le dépôt
+*.m4a
+*.mp4
+*.webm
+*.wav
+!tests/fixtures/*.wav
+vocal-coach-sauvegarde-*.json
+.env*
