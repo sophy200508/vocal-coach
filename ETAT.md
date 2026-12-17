@@ -23,6 +23,8 @@ Mise à jour : 2026-12-17 · Dépôt : github.com/sophy200508/vocal-coach (branc
 - Scénarios 2.1 à 2.13 de `docs/tests-manuels.md` : affichage, installation écran d'accueil,
   hors ligne, sauvegarde par la feuille de partage, restauration, protection du stockage.
 - Non testé du tout : bandeau « nouvelle version » (demande un 2e déploiement).
+- BLOQUANT : site pas encore en ligne. Sophy doit activer Pages (Settings → Pages →
+  Source : GitHub Actions), puis relancer le déploiement. Tests et build passent sur GitHub.
 
 ## Décisions
 - Hébergement GitHub Pages (dépôt public), déploiement automatique à chaque push sur main.
@@ -31,8 +33,7 @@ Mise à jour : 2026-12-17 · Dépôt : github.com/sophy200508/vocal-coach (branc
   du moteur audio. Chromium ne vaut jamais validation iOS.
 
 ## Fichiers importants
-- CLAUDE.md, ETAT.md, docs/tests-manuels.md
-- src/data/ (db.ts, sauvegarde.ts), src/ui/espaces.ts, src/app.tsx, tests/
+- CLAUDE.md, ETAT.md, docs/tests-manuels.md, src/data/ (db.ts, sauvegarde.ts), src/ui/espaces.ts, src/app.tsx, tests/
 
 ## Prochaine étape exacte
 PHASE 3 : capture micro + AudioWorklet + YIN (`src/audio/`), écran de test « accordeur »,
