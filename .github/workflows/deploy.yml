@@ -4,6 +4,7 @@ on:
     branches: [main]
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -31,5 +32,19 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # Filet de sécurité : si Pages est resté en mode « branche », GitHub lance en parallèle
+      # sa propre publication du code source brut. On attend qu'elle finisse pour passer après.
+      - name: Attendre une publication automatique concurrente
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 15
+          for i in $(seq 1 36); do
+            n=$(gh run list --repo "$GITHUB_REPOSITORY" --limit 20 --json name,status \
+              -q '[.[] | select(.name == "pages build and deployment" and .status != "completed")] | length' || echo 0)
+            [ "$n" = "0" ] && break
+            echo "Publication automatique en cours, attente…"
+            sleep 10
+          done
       - id: deployment
         uses: actions/deploy-pages@v4
