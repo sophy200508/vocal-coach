@@ -26,7 +26,7 @@ Mise à jour : 2026-12-17 · Dépôt : github.com/sophy200508/vocal-coach (branc
 - Site en ligne : https://sophy200508.github.io/vocal-coach/ (chargé et vérifié dans Chromium).
 
 ## Décisions
-- Hébergement GitHub Pages (dépôt public), déploiement automatique à chaque push sur main.
+- Hébergement GitHub Pages (dépôt public, source « GitHub Actions »), déploiement à chaque push sur main.
 - Routage par ancre (#/…). Export : feuille de partage si disponible, sinon téléchargement.
 - Règle absolue : phase 3 validée sur le vrai iPhone avant tout développement dépendant
   du moteur audio. Chromium ne vaut jamais validation iOS.
