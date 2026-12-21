@@ -102,3 +102,25 @@ input[type='text']:focus { outline: 2px solid var(--or); outline-offset: 1px; }
 .bandeau { position: fixed; left: 12px; right: 12px; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 20; max-width: 616px; margin: 0 auto;
   background: var(--surface-2); border: 1px solid var(--or-fonce); border-radius: var(--rayon); padding: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 15px; }
 .retour { color: var(--texte-2); font-size: 15px; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; }
+
+/* Analyse en direct */
+.lecture { --ton: var(--texte-2); }
+.lecture.juste { --ton: var(--juste); }
+.lecture.grave { --ton: var(--grave); }
+.lecture.aigu { --ton: var(--aigu); }
+.note-ligne { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.note { font-family: var(--titre); font-size: 68px; line-height: 1; color: var(--ton); font-variant-numeric: tabular-nums; }
+.hz { color: var(--texte-2); font-variant-numeric: tabular-nums; }
+.jauge { position: relative; height: 22px; border-radius: 11px; background: var(--fond); border: 1px solid var(--trait); margin: 6px 0; }
+.jauge .zone { position: absolute; top: 0; bottom: 0; left: 30%; width: 40%; background: rgba(111, 212, 154, 0.14); }
+.jauge .repere { position: absolute; top: -4px; bottom: -4px; left: 50%; width: 2px; margin-left: -1px; background: var(--texte-2); }
+.jauge .curseur { position: absolute; top: 2px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--ton); transition: left 80ms linear; }
+.lecture p { color: var(--ton); min-height: 2.9em; }
+.mesures { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.mesures > div { display: flex; flex-direction: column; gap: 4px; }
+.barre { height: 6px; border-radius: 3px; background: var(--fond); overflow: hidden; }
+.barre span { display: block; height: 100%; background: var(--or); transition: width 100ms linear; }
+.trace { width: 100%; height: 200px; display: block; background: var(--fond); border-radius: 12px; border: 1px solid var(--trait); }
+li.ok { color: var(--juste); }
+li.ko { color: var(--alerte); }
+.rapport { margin: 0; padding: 12px; background: var(--fond); border: 1px solid var(--trait); border-radius: 12px; font-size: 12px; white-space: pre-wrap; word-break: break-word; -webkit-user-select: text; user-select: text; color: var(--texte-2); }

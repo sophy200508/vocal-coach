@@ -8,6 +8,7 @@ import { Groupe } from './ui/screens/Groupe';
 import { FicheEspace } from './ui/screens/FicheEspace';
 import { Progression } from './ui/screens/Progression';
 import { Parametres } from './ui/screens/Parametres';
+import { Direct } from './ui/screens/Direct';
 
 const ONGLETS = [
   { chemin: '/', nom: 'Accueil', icone: Icone.accueil },
@@ -18,6 +19,7 @@ const ONGLETS = [
 ];
 
 function ongletActif(chemin: string): string {
+  if (chemin === '/direct') return '/entrainement';
   if (chemin.startsWith('/espace/')) {
     const id = chemin.slice('/espace/'.length);
     return id === 'chansons' || id === 'enregistrements' ? '/studio' : '/entrainement';
@@ -32,6 +34,7 @@ function Ecran({ chemin }: { chemin: string }) {
   if (chemin === '/studio') return <Groupe groupe="studio" />;
   if (chemin === '/progression') return <Progression />;
   if (chemin === '/parametres') return <Parametres />;
+  if (chemin === '/direct') return <Direct />;
   if (chemin.startsWith('/espace/')) return <FicheEspace id={chemin.slice('/espace/'.length)} />;
   return (
     <div class="carte">

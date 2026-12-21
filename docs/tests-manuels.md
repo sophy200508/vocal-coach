@@ -22,4 +22,23 @@ Pour chaque ligne, noter : OK / KO + ce qui s'est passé. Un test Chromium ne re
 | 2.12 | Paramètres → « Restaurer un fichier » → choisir la sauvegarde → « Remplacer mes données » | Message « Sauvegarde restaurée » ; le prénom revient |
 | 2.13 | Paramètres → bloc Stockage | Noter l'état affiché (« active » / « non active ») et la réponse si le bouton est proposé |
 
-## Phase 3 — micro et détection (à écrire avec la phase 3)
+Résultat phase 2 (21/12/2026, iPhone de Sophy) : ouverture Safari, 5 onglets, installation écran
+d'accueil, prénom conservé, mode avion → OK. Non testés : 2.10 à 2.13 (sauvegarde, effacement, stockage).
+
+## Phase 3 — micro et détection des notes
+
+Dans l'app : onglet Exercices → « Analyse en direct ». Pièce calme, micro intégré, sans écouteurs.
+
+| N° | Action | Résultat attendu |
+|---|---|---|
+| 3.1 | Toucher « Activer le micro » | L'iPhone demande l'autorisation ; après « Autoriser », l'écran de mesure apparaît |
+| 3.2 | Rester silencieuse 5 secondes | Pas de note affichée (« — »), message « Son trop faible » |
+| 3.3 | Tenir un « aaa » confortable 3 secondes | Une note s'affiche et reste la même ; la courbe dorée est à peu près plate |
+| 3.4 | Glisser lentement du grave vers l'aigu sur « ou » | La note monte, la courbe monte sans sauts brusques |
+| 3.5 | Faire « sss » (souffle seul) 3 secondes | Aucune note affichée, ou très brièvement |
+| 3.6 | Toucher « Lancer la vérification », volume fort, silence | 3 lignes de résultat ; noter si elles sont vertes (« correct ») ou rouges |
+| 3.7 | Pendant l'analyse : revenir à l'écran d'accueil de l'iPhone 5 s, puis rouvrir l'app | L'analyse reprend seule, ou un cadre « Analyse en pause » avec « Reprendre » qui fonctionne |
+| 3.8 | Verrouiller l'iPhone 5 s pendant l'analyse, déverrouiller | Idem 3.7 |
+| 3.9 | Toucher « Arrêter » | Retour au bouton « Activer le micro » ; le point orange du micro disparaît en haut de l'écran |
+| 3.10 | Toucher « Copier le rapport » (après 3.6) et coller le texte à Claude | Le texte se colle ; il contient la fréquence d'échantillonnage et les réglages du micro |
+| 3.11 | Refaire 3.1 à 3.3 dans l'app installée sur l'écran d'accueil | Même comportement que dans Safari |

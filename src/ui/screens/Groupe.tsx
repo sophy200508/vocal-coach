@@ -16,6 +16,15 @@ export function Groupe({ groupe }: { groupe: 'entrainement' | 'studio' }) {
         <p class="intro">{t.intro}</p>
       </section>
       <div class="pile">
+        {groupe === 'entrainement' && (
+          <a class="carte lien" href="#/direct" data-test="lien-direct">
+            <span class="texte">
+              <h3>Analyse en direct</h3>
+              <span class="badge pret" style="align-self:flex-start">Disponible · à valider sur iPhone</span>
+            </span>
+            <span class="chevron"><Icone.chevron /></span>
+          </a>
+        )}
         {ESPACES.filter((e) => e.groupe === groupe).map((e) => (
           <a class="carte lien" href={`#/espace/${e.id}`} key={e.id}>
             <span class="texte">

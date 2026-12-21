@@ -220,7 +220,7 @@ export function Parametres() {
       <Stockage />
       <Sauvegarde />
       <Effacement />
-      <p class="discret">Vocal Coach · version {__APP_VERSION__} · structure de l’application, sans analyse vocale pour l’instant.</p>
+      <p class="discret">Vocal Coach · version {__APP_VERSION__} · analyse en direct en cours de validation sur iPhone.</p>
     </>
   );
 }

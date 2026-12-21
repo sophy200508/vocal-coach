@@ -34,6 +34,9 @@ Cible prioritaire : iPhone / Safari iOS. Langue de l'interface et des échanges 
 - Interface `PitchEngine` : reçoit des blocs audio mono, renvoie par trame `{t, f0|null, clarity 0–1, rmsDb, voiced}`. L'UI et le coach ne dépendent que de ce contrat (un moteur IA pourra le remplacer plus tard).
 - Implémentation v1 : YIN (différence, CMNDF, seuil absolu, interpolation parabolique), plage 65–1100 Hz, exécuté dans un AudioWorklet, pas de ~20 ms.
 - Le même code analyse le direct et les enregistrements (une seule vérité).
+- Notes affichées en notation française : La3 = 440 Hz (`src/audio/pitch/notes.ts`), toujours avec les Hz à côté.
+- Le processeur AudioWorklet est empaqueté par Vite via `import url from './processeur.ts?worker&url'`.
+- À partir de 32 kHz, le moteur réduit le signal de moitié avant YIN (coût divisé par 4, budget AudioWorklet).
 - Lire `audioContext.sampleRate` ; ne jamais supposer 44,1 ou 48 kHz.
 - Micro : `echoCancellation`, `noiseSuppression`, `autoGainControl` à false ; vérifier avec `getSettings()` ce que l'appareil applique réellement.
 
