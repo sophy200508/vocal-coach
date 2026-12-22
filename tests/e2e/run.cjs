@@ -287,6 +287,40 @@ async function etape(nom, fn) {
     await n.close();
   }
   {
+    const { n, p } = await ouvrirDirect(faux(wavNotes), ['microphone']);
+    await p.evaluate(() => {
+      const vrai = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+      window.captures = 0;
+      navigator.mediaDevices.getUserMedia = async (c) => {
+        const f = await vrai(c);
+        window.captures++;
+        window.piste = f.getAudioTracks()[0];
+        return f;
+      };
+    });
+    await etape('Étendue : les sons entendus pendant la vérification ne comptent pas', async () => {
+      await p.locator('[data-test=demarrer]').click();
+      await p.locator('[data-test=etendue]', { hasText: 'La2 → La2' }).waitFor({ timeout: 10000 });
+      await p.locator('button', { hasText: 'Lancer la vérification' }).click();
+      await p.locator('[data-test=note]', { hasText: /^Mi3$/ }).waitFor({ timeout: 6000 });
+      await p.waitForTimeout(800);
+      assert.equal(await p.locator('button', { hasText: 'Écoute du son' }).count(), 1, 'vérification encore en cours');
+      assert.match(await p.locator('[data-test=etendue]').innerText(), /La2 → La2/);
+      await p.locator('[data-test=verification] li').nth(2).waitFor({ timeout: 15000 });
+    });
+    await etape('Micro resté muet (simulé) : pause, puis Reprendre relance une vraie capture', async () => {
+      await p.evaluate(() => {
+        Object.defineProperty(window.piste, 'muted', { get: () => true });
+        window.piste.dispatchEvent(new Event('mute'));
+      });
+      await p.locator('[data-test=interrompu]').waitFor({ timeout: 4000 });
+      await p.locator('button', { hasText: 'Reprendre' }).click();
+      await p.locator('[data-test=note]', { hasText: /^(La2|Mi3)$/ }).waitFor({ timeout: 10000 });
+      assert.equal(await p.evaluate(() => window.captures), 2);
+    });
+    await n.close();
+  }
+  {
     const { n, p } = await ouvrirDirect(faux(wavSilence), ['microphone']);
     await etape('Silence : aucune note affichée, message « son trop faible »', async () => {
       await p.locator('[data-test=demarrer]').click();

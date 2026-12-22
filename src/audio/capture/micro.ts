@@ -84,10 +84,15 @@ export class CaptureMicro {
       this.noeud = noeud;
 
       const piste = this.flux.getAudioTracks()[0]!;
-      piste.addEventListener('ended', () => this.changer('interrompu', 'Le micro a été coupé.'));
-      piste.addEventListener('mute', () => this.changer('interrompu', 'Le micro est momentanément indisponible.'));
+      // `this.ctx === ctx` : on ignore les événements tardifs d'une capture déjà remplacée.
+      piste.addEventListener('ended', () => {
+        if (this.ctx === ctx) this.changer('interrompu', 'Le micro a été coupé.');
+      });
+      piste.addEventListener('mute', () => {
+        if (this.ctx === ctx) this.changer('interrompu', 'Le micro est momentanément indisponible.');
+      });
       piste.addEventListener('unmute', () => {
-        if (this.ctx?.state === 'running') this.changer('actif');
+        if (this.ctx === ctx && ctx.state === 'running') this.changer('actif');
       });
       ctx.addEventListener('statechange', () => {
         if (this.ctx !== ctx) return;
@@ -137,14 +142,15 @@ export class CaptureMicro {
   /** Reprise après interruption, à appeler depuis un geste. Redémarre tout si le micro est perdu. */
   async reprendre(): Promise<InfosCapture | null> {
     const piste = this.flux?.getAudioTracks()[0];
-    if (!this.ctx || !piste || piste.readyState !== 'live') return this.demarrer();
+    // Piste perdue ou restée muette (iOS après un verrouillage) : seule une nouvelle capture la rétablit.
+    if (!this.ctx || !piste || piste.readyState !== 'live' || piste.muted) return this.demarrer();
     try {
       await this.ctx.resume();
     } catch {
       return this.demarrer();
     }
-    if (this.ctx.state !== 'running') return this.demarrer();
-    if (!piste.muted) this.changer('actif');
+    if (this.ctx.state !== 'running' || piste.muted) return this.demarrer();
+    this.changer('actif');
     return null;
   }
 

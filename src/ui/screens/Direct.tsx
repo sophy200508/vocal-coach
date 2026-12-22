@@ -127,6 +127,8 @@ export function Direct() {
     grave: null as number | null,
     aigu: null as number | null,
     collecte: null as Trame[] | null,
+    /** Pendant la vérification, les sons joués par l'iPhone ne comptent pas dans l'étendue de la voix. */
+    verification: false,
   });
 
   const recevoir = (trames: Trame[]) => {
@@ -140,7 +142,7 @@ export function Direct() {
       const midi = v.lisse === null ? null : hzVersMidi(v.lisse);
       v.points.push({ t: t.t, midi });
       // Étendue observée : seulement les notes réellement tenues, pas les détections fugitives.
-      if (midi === null) v.tenue = 0;
+      if (midi === null || v.verification) v.tenue = 0;
       else if (++v.tenue >= TENUE_MIN_TRAMES) {
         if (v.grave === null || midi < v.grave) v.grave = midi;
         if (v.aigu === null || midi > v.aigu) v.aigu = midi;
@@ -218,6 +220,11 @@ export function Direct() {
   };
 
   const reprendre = async () => {
+    // Une nouvelle capture repart au temps zéro : on vide la courbe, on garde l'étendue observée.
+    const v = vif.current;
+    Object.assign(v, { derniere: null, lisse: null, recentes: [], points: [], compteur: 0, tenue: 0 });
+    v.lissage.vider();
+    setErreur(null);
     try {
       const nouvelles = await capture.current?.reprendre();
       if (nouvelles) setInfos(nouvelles);
@@ -233,6 +240,7 @@ export function Direct() {
     if (!ctx) return;
     const resultats: ResultatTon[] = [];
     setVerif(null);
+    vif.current.verification = true;
     for (const hz of TONS_VERIFICATION) {
       setVerifEnCours(hz);
       const fin = jouerTon(ctx, hz, 1.6);
@@ -241,10 +249,17 @@ export function Direct() {
       await pause(1000);
       const recues = vif.current.collecte ?? [];
       vif.current.collecte = null;
-      await fin;
+      await Promise.race([fin, pause(1500)]); // la fin du son n'arrive jamais si l'audio est coupé
+      if (capture.current?.contexte !== ctx || ctx.state !== 'running') {
+        // Interruption en cours de route : aucun résultat plutôt qu'un résultat faux.
+        vif.current.verification = false;
+        setVerifEnCours(null);
+        return;
+      }
       resultats.push(evaluerTon(recues, hz));
       await pause(250);
     }
+    vif.current.verification = false;
     setVerifEnCours(null);
     setVerif(resultats);
   };
