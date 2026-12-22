@@ -144,3 +144,8 @@ table { width: 100%; border-collapse: collapse; font-size: 15px; }
 th, td { padding: 8px 6px; text-align: right; border-top: 1px solid var(--trait); font-variant-numeric: tabular-nums; }
 tbody th { text-align: left; font-weight: 400; color: var(--texte-2); }
 thead th { border-top: 0; font-weight: 600; }
+.suite { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.suite span { min-width: 54px; padding: 10px 8px; border-radius: 12px; border: 1px solid var(--trait); color: var(--texte-2); font-size: 18px; }
+.suite .actif { border-color: var(--or); background: var(--or); color: #1b130a; font-weight: 600; }
+.carte ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
+.carte ol li { font-size: 17px; color: var(--texte); }

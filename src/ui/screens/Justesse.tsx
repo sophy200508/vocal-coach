@@ -6,6 +6,7 @@ import { EcouteNote, evaluerNote, noteTenue, type ResultatNote } from '../../aud
 import type { Trame } from '../../audio/pitch/types';
 import { jouerModele } from '../../audio/synth/ton';
 import { BASE_MAX, BASE_MIN, borneNiveau, conseiller, estJugee, NIVEAUX, niveauSuivant, notesSerie, type NoteJouee } from '../../coach/justesse';
+import { parler, taire } from '../../coach/voix';
 import { ajouterSeance, ecrireReglages, lireReglages, listerSeances } from '../../data/db';
 import type { Seance } from '../../data/models';
 import { ERREURS_MICRO } from '../erreursMicro';
@@ -47,6 +48,8 @@ export function Justesse() {
   const debutSerie = useRef(0);
   const lissage = useRef(new LissageMedian(5));
   const ecoute = useRef<{ note: EcouteNote; cibleHz: number | null; fin: (t: Trame[]) => void } | null>(null);
+  const phaseVive = useRef<Phase>('accueil');
+  phaseVive.current = phase;
   const reprise = useRef<() => void>(() => undefined);
 
   const chargerHistorique = async () => {
@@ -95,6 +98,7 @@ export function Justesse() {
   };
 
   const annuler = () => {
+    taire();
     jeton.current++;
     ecoute.current = null;
   };
@@ -103,12 +107,13 @@ export function Justesse() {
   const ouvrirMicro = async (): Promise<boolean> => {
     setErreur(null);
     setMessage('');
-    if (capture.current?.contexte?.state === 'running') return true;
+    if (capture.current?.pret) return true;
     setPhase('demarrage');
     capture.current ??= new CaptureMicro({
       trames: recevoir,
       etat: (e, raison) => {
-        if (e !== 'interrompu') return;
+        // Entre deux notes, une coupure (la voix du coach peut en provoquer une) est réparée par jouerNote.
+        if (e !== 'interrompu' || phaseVive.current === 'resultat') return;
         annuler();
         setRaisonPause(raison ?? '');
         setPhase('pause');
@@ -162,6 +167,15 @@ export function Justesse() {
     setIndex(i);
     setResultat(null);
     setPhase('modele');
+    if (!capture.current?.pret) {
+      try {
+        await capture.current?.reprendre();
+      } catch {
+        setRaisonPause('Le micro s’est arrêté.');
+        return setPhase('pause');
+      }
+      if (id !== jeton.current) return;
+    }
     const ctx = capture.current?.contexte;
     if (!ctx) return;
     const hz = midiVersHz(midi);
@@ -178,6 +192,8 @@ export function Justesse() {
         return suite;
       });
       setPhase('resultat');
+      const c = conseiller(r);
+      parler(`${c.titre}. ${c.consigne}`);
     });
   };
 

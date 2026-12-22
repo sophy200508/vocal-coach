@@ -87,3 +87,18 @@ Résultat phase 5 (22/12/2026) : Sophy confirme que la phase 5 marche (pas de d�
 | 6.7 | « Choisir un fichier audio » (dictaphone, m4a, mp3) | Le fichier est analysé et se lit |
 | 6.8 | « Exporter le son » → Enregistrer dans Fichiers | Le fichier se lit hors de l'app |
 | 6.9 | Mes chansons → ajouter, enregistrer une prise | Les paroles restent lisibles pendant l'enregistrement |
+
+Résultat phase 6 (22/12/2026) : Sophy confirme que la phase 6 marche (pas de détail par scénario).
+
+## Phase 7 — coach, voix, placement, styles
+
+| N° | Action | Résultat attendu |
+|---|---|---|
+| 7.1 | Réglages → « Tester la voix » (mode silencieux désactivé, volume monté) | Une voix française parle |
+| 7.2 | Onglet Coach | Séance du jour et constats correspondant aux vrais résultats |
+| 7.3 | Justesse : faire 3 notes de suite avec la voix activée | Le conseil est lu, puis la note suivante est bien captée |
+| 7.4 | Notes graves et aiguës : enchaîner 3 paliers | Idem : le micro continue de capter |
+| 7.5 | Toucher « Note suivante » pendant que le coach parle | La voix se tait aussitôt |
+| 7.6 | Placement → voyelles tenues | « i, é, a, o, ou » défilent, stabilité mesurée |
+| 7.7 | Styles → Ballade puis Jazz | Motif entendu, note éclairée, résultat note par note |
+| 7.8 | Réglages → « Couper la voix », refaire un exercice | Plus de lecture automatique |

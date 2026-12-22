@@ -23,6 +23,8 @@ export function Accueil() {
         <p class="intro">Ton parcours de chant en huit semaines, à ton rythme et sans forcer.</p>
       </section>
 
+      <a class="bouton principal" href="#/coach">Voir ma séance du jour</a>
+
       <section class="carte" data-test="etat-seances">
         <h3>Tes séances</h3>
         {nbSeances === null ? (

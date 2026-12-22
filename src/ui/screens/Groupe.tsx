@@ -20,7 +20,7 @@ export function Groupe({ groupe }: { groupe: 'entrainement' | 'studio' }) {
           <a class="carte lien" href="#/direct" data-test="lien-direct">
             <span class="texte">
               <h3>Analyse en direct</h3>
-              <span class="badge pret" style="align-self:flex-start">Disponible</span>
+              <span class="discret">Voir la note que tu chantes, en temps réel.</span>
             </span>
             <span class="chevron"><Icone.chevron /></span>
           </a>
@@ -29,7 +29,7 @@ export function Groupe({ groupe }: { groupe: 'entrainement' | 'studio' }) {
           <a class="carte lien" href={`#/espace/${e.id}`} key={e.id}>
             <span class="texte">
               <h3>{e.titre}</h3>
-              <span class={e.disponible ? 'badge pret' : 'badge'} style="align-self:flex-start">{e.disponible ? 'Disponible' : 'À venir'}</span>
+              <span class="discret">{e.resume}</span>
             </span>
             <span class="chevron"><Icone.chevron /></span>
           </a>

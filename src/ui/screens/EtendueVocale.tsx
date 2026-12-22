@@ -7,6 +7,7 @@ import type { Trame } from '../../audio/pitch/types';
 import { jouerModele } from '../../audio/synth/ton';
 import { apresGlissando, apresPalier, palier, PALIERS_MAX, type Ressenti, type Sens } from '../../coach/etendue';
 import { conseiller } from '../../coach/justesse';
+import { parler, taire } from '../../coach/voix';
 import { ajouterSeance, ecrireReglages, lireReglages } from '../../data/db';
 import type { Etendue } from '../../data/models';
 import { CarteErreurMicro, CartePause, Entete, nouvelId, pause } from '../commun';
@@ -41,6 +42,7 @@ export function EtendueVocale() {
   }, []);
 
   const annuler = () => {
+    taire();
     jeton.current++;
     ecoute.current = null;
   };
@@ -64,6 +66,7 @@ export function EtendueVocale() {
       }
     },
     (r) => {
+      if (phase === 'ressenti' || phase === 'rate') return; // réparé au palier suivant
       annuler();
       setRaison(r);
       setPhase('pause');
@@ -127,6 +130,8 @@ export function EtendueVocale() {
     relancer.current = () => void jouerPalier(midi);
     setCible(midi);
     setPhase('modele');
+    if (!(await micro.pret())) return setPhase('accueil');
+    if (id !== jeton.current) return;
     const ctx = micro.contexte();
     if (!ctx) return;
     const hz = midiVersHz(midi);
@@ -138,6 +143,7 @@ export function EtendueVocale() {
       const r = evaluerNote(trames, hz, TOLERANCE);
       setResultat(r);
       setPhase(r.verdict === 'juste' ? 'ressenti' : 'rate');
+      parler(r.verdict === 'juste' ? 'Note juste. Comment c’était ?' : `${conseiller(r).titre}. Réessaie une fois si c’est confortable, sinon arrête-toi là.`);
     });
   };
 

@@ -32,6 +32,7 @@ function seanceValide(v: unknown): v is Seance {
 
 function reglagesValides(v: unknown): v is Reglages {
   if (!estObjet(v) || typeof v.prenom !== 'string' || typeof v.creeLe !== 'string') return false;
+  if (v.voix !== undefined && typeof v.voix !== 'boolean') return false;
   const j = v.justesse;
   if (j !== undefined && !(estObjet(j) && Number.isFinite(j.base) && Number.isFinite(j.niveau))) return false;
   const e = v.etendue;

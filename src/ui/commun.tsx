@@ -48,6 +48,8 @@ export function resumeSeance(s: Seance): string {
   const m = s.mesures;
   if (typeof m.notesJustes === 'number') return `${m.notesJustes}/${m.notesMesurees} notes justes`;
   if (typeof m.expirationS === 'number') return `${secondes(m.expirationS)} de souffle`;
+  if (typeof m.autoEvaluation === 'string') return `ressenti : ${m.autoEvaluation.toLowerCase()}`;
+  if (s.exercice === 'Voyelles tenues') return `variation ±${m.stabiliteCents} cents`;
   if (typeof m.zone === 'string') return `zone confortable ${m.zone}`;
   return `${Math.round(s.dureeS)} s`;
 }

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { ECHAUFFEMENT } from '../../coach/echauffement';
+import { parler, taire } from '../../coach/voix';
 import { ajouterSeance } from '../../data/db';
 import { Entete, nouvelId } from '../commun';
 import { useEcranAllume } from '../useMicro';
@@ -22,6 +23,7 @@ export function Echauffement() {
 
   const aller = (i: number) => {
     if (i >= ECHAUFFEMENT.length) {
+      parler('Échauffement terminé. Comment est ta voix ?');
       setIndex(null);
       return setFini(true);
     }
@@ -29,6 +31,7 @@ export function Echauffement() {
     setReste(ECHAUFFEMENT[i]!.dureeS);
     setEnPause(false);
     setIndex(i);
+    parler(`${ECHAUFFEMENT[i]!.titre}. ${ECHAUFFEMENT[i]!.consigne}`);
   };
 
   useEffect(() => {
@@ -92,7 +95,7 @@ export function Echauffement() {
           <div class="rangee">
             <button class="bouton principal" onClick={() => setEnPause(!enPause)}>{enPause ? 'Continuer' : 'Pause'}</button>
             <button class="bouton" onClick={() => aller(index! + 1)}>Passer</button>
-            <button class="bouton" onClick={() => setIndex(null)}>Arrêter</button>
+            <button class="bouton" onClick={() => { taire(); setIndex(null); }}>Arrêter</button>
           </div>
         </section>
       )}

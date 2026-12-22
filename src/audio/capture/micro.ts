@@ -49,6 +49,12 @@ export class CaptureMicro {
     return this.ctx;
   }
 
+  /** Micro réellement exploitable : audio actif, piste vivante et non muette. */
+  get pret(): boolean {
+    const piste = this.flux?.getAudioTracks()[0];
+    return this.ctx?.state === 'running' && piste?.readyState === 'live' && !piste.muted;
+  }
+
   /** Flux du micro en cours, pour l'enregistrer pendant l'analyse. */
   get fluxMicro(): MediaStream | null {
     return this.flux;

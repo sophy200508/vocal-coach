@@ -5,7 +5,8 @@ import { Icone } from './ui/icones';
 import { Accueil } from './ui/screens/Accueil';
 import { Coach } from './ui/screens/Coach';
 import { Groupe } from './ui/screens/Groupe';
-import { FicheEspace } from './ui/screens/FicheEspace';
+import { taire, reglerVoix } from './coach/voix';
+import { lireReglages } from './data/db';
 import { Progression } from './ui/screens/Progression';
 import { Parametres } from './ui/screens/Parametres';
 import { Direct } from './ui/screens/Direct';
@@ -15,6 +16,8 @@ import { EtendueVocale } from './ui/screens/EtendueVocale';
 import { Echauffement } from './ui/screens/Echauffement';
 import { Enregistrements } from './ui/screens/Enregistrements';
 import { Chansons } from './ui/screens/Chansons';
+import { Placement } from './ui/screens/Placement';
+import { Styles } from './ui/screens/Styles';
 
 const ONGLETS = [
   { chemin: '/', nom: 'Accueil', icone: Icone.accueil },
@@ -47,7 +50,8 @@ function Ecran({ chemin }: { chemin: string }) {
   if (chemin.startsWith('/espace/enregistrements')) return <Enregistrements id={chemin.split('/')[3] ?? null} />;
   if (chemin.startsWith('/espace/chansons')) return <Chansons id={chemin.split('/')[3] ?? null} />;
   if (chemin === '/espace/echauffement') return <Echauffement />;
-  if (chemin.startsWith('/espace/')) return <FicheEspace id={chemin.slice('/espace/'.length)} />;
+  if (chemin === '/espace/placement') return <Placement />;
+  if (chemin === '/espace/styles') return <Styles />;
   return (
     <div class="carte">
       <h2>Page introuvable</h2>
@@ -60,6 +64,9 @@ export function App() {
   const chemin = useChemin();
   const actif = ongletActif(chemin);
   const [majPrete, setMajPrete] = useState<null | (() => void)>(null);
+
+  useEffect(() => taire(), [chemin]); // la voix ne suit pas d'un écran à l'autre
+  useEffect(() => void lireReglages().then((r) => reglerVoix(r.voix ?? true)), []);
 
   useEffect(() => {
     const appliquer = registerSW({

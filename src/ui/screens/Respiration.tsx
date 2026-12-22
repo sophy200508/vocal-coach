@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { EcouteSouffle, mesurerSouffle, type EtatSouffle } from '../../audio/breath/souffle';
 import { bonSon, conseillerSouffle, objectif, SONS, type Son } from '../../coach/souffle';
 import type { Conseil } from '../../coach/justesse';
+import { parler, taire } from '../../coach/voix';
 import { ajouterSeance, listerSeances } from '../../data/db';
 import type { Seance } from '../../data/models';
 import { CarteErreurMicro, CartePause, Entete, formatDate, nouvelId, resumeSeance, secondes } from '../commun';
@@ -77,6 +78,7 @@ export function Respiration() {
     },
     (r) => {
       ecoute.current = null;
+      if (phase !== 'mesure' && phase !== 'demarrage') return;
       setRaison(r);
       setPhase('pause');
     },
@@ -92,7 +94,9 @@ export function Respiration() {
         : { titre: 'Je n’ai rien entendu', constat: 'Aucun son assez net n’a été capté, donc il n’y a pas de résultat.', consigne: 'Place le téléphone à 15 ou 20 cm de ta bouche et recommence.' });
       return;
     }
-    setConseil(conseillerSouffle(son, m, cible));
+    const c = conseillerSouffle(son, m, cible);
+    setConseil(c);
+    parler(`${c.titre}. ${c.consigne}`);
     if (!bonSon(son, m)) return;
     const arrondi = (x: number | null) => (x === null ? null : Math.round(x * 10) / 10);
     void enregistrer({
@@ -111,6 +115,7 @@ export function Respiration() {
   };
 
   const mesurer = async (s: Son) => {
+    taire();
     setMessage('');
     setSon(s);
     setCible(objectif(s, seances));

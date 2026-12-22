@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { compterSeances, ecrireReglages, lireReglages, toutEffacer } from '../../data/db';
 import type { Reglages } from '../../data/models';
+import { parler, reglerVoix, voixDisponible } from '../../coach/voix';
 import { exporter, importer } from '../../data/sauvegarde';
 
 type Msg = { texte: string; erreur?: boolean } | null;
@@ -13,19 +14,20 @@ function Profil() {
   const [reglages, setReglages] = useState<Reglages | null>(null);
   const [prenom, setPrenom] = useState('');
   const [msg, setMsg] = useState<Msg>(null);
+  const saisi = useRef(false); // ne pas écraser ce qui est tapé avant la fin de la lecture
 
   useEffect(() => {
     void lireReglages().then((r) => {
       setReglages(r);
-      setPrenom(r.prenom);
+      if (!saisi.current) setPrenom(r.prenom);
     });
   }, []);
 
   const enregistrer = async (e: Event) => {
     e.preventDefault();
     if (!reglages) return;
-    const neufs = { ...reglages, prenom: prenom.trim().slice(0, 40) };
     try {
+      const neufs = { ...(await lireReglages()), prenom: prenom.trim().slice(0, 40) };
       await ecrireReglages(neufs);
       setReglages(neufs);
       setPrenom(neufs.prenom);
@@ -40,13 +42,45 @@ function Profil() {
       <h2>Profil</h2>
       <label>
         Ton prénom
-        <input type="text" name="prenom" autocomplete="given-name" maxLength={40} value={prenom} onInput={(e) => { setPrenom(e.currentTarget.value); setMsg(null); }} />
+        <input type="text" name="prenom" autocomplete="given-name" maxLength={40} value={prenom} onInput={(e) => { saisi.current = true; setPrenom(e.currentTarget.value); setMsg(null); }} />
       </label>
       <div class="rangee">
         <button class="bouton principal" type="submit" disabled={!reglages}>Enregistrer</button>
       </div>
       <Message m={msg} />
     </form>
+  );
+}
+
+function Voix() {
+  const [active, setActive] = useState<boolean | null>(null);
+  const [msg, setMsg] = useState<Msg>(null);
+  useEffect(() => void lireReglages().then((r) => setActive(r.voix ?? true)), []);
+  const basculer = async () => {
+    const oui = !active;
+    try {
+      await ecrireReglages({ ...(await lireReglages()), voix: oui });
+      reglerVoix(oui);
+      setActive(oui);
+      setMsg({ texte: oui ? 'Voix du coach activée.' : 'Voix du coach coupée. Les consignes restent écrites.' });
+    } catch {
+      setMsg({ texte: 'Enregistrement impossible sur cet appareil.', erreur: true });
+    }
+  };
+  return (
+    <section class="carte" data-test="voix">
+      <h2>Voix du coach</h2>
+      {!voixDisponible() ? <p>La synthèse vocale n’est pas disponible sur cet appareil.</p> : (
+        <>
+          <p>Le coach lit ses consignes à voix haute, jamais pendant que le micro t’écoute. État : <strong>{active === null ? '…' : active ? 'activée' : 'coupée'}</strong></p>
+          <div class="rangee">
+            <button class="bouton" disabled={active === null} onClick={() => void basculer()}>{active ? 'Couper la voix' : 'Activer la voix'}</button>
+            <button class="bouton" onClick={() => parler('Bonjour, je suis ton coach vocal. On y va doucement.', true)}>Tester la voix</button>
+          </div>
+        </>
+      )}
+      <Message m={msg} />
+    </section>
   );
 }
 
@@ -217,6 +251,7 @@ export function Parametres() {
         <h1>Réglages et données</h1>
       </section>
       <Profil />
+      <Voix />
       <Stockage />
       <Sauvegarde />
       <Effacement />

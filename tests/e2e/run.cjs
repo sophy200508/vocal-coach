@@ -52,7 +52,7 @@ async function etape(nom, fn) {
     await photo('accueil');
   });
 
-  const onglets = [['Coach', /coach/i], ['Exercices', /entraîner/i], ['Studio', /Chansons/], ['Progrès', /progrès/i], ['Accueil', /Bonjour/]];
+  const onglets = [['Coach', /séance du jour/i], ['Exercices', /entraîner/i], ['Studio', /Chansons/], ['Progrès', /progrès/i], ['Accueil', /Bonjour/]];
   for (const [nom, attendu] of onglets) {
     await etape(`Onglet ${nom}`, async () => {
       await page.locator('nav.onglets a', { hasText: nom }).click();
@@ -62,23 +62,6 @@ async function etape(nom, fn) {
     });
   }
 
-  const fiches = { '#/entrainement': ['Placement vocal', 'Entraînement par style'] };
-  for (const [groupe, titres] of Object.entries(fiches)) {
-    for (const titre of titres) {
-      await etape(`Fiche ${titre} : ouverture, mention « À venir », retour`, async () => {
-        await page.goto(URL + groupe);
-        await page.locator('a.carte.lien', { hasText: titre }).click();
-        await attendreH1(new RegExp('^' + titre + '$'));
-        await attendreTexte('main', /À venir · étape \d+ sur 10/);
-        assert.equal(await page.locator('main button').count(), 0, 'aucun bouton sur une fiche non disponible');
-        await page.locator('a.retour').click();
-        await page.waitForFunction((g) => location.hash === g, groupe, { timeout: 4000 });
-        await page.locator('a.carte.lien').first().waitFor();
-      });
-    }
-  }
-  await page.goto(URL + '#/espace/placement');
-  await photo('fiche-placement');
 
   await etape('Adresse inconnue : page introuvable et retour accueil', async () => {
     await page.goto(URL + '#/nimporte');
@@ -159,7 +142,7 @@ async function etape(nom, fn) {
   await etape('Aucun débordement horizontal (430 et 320 px)', async () => {
     for (const largeur of [430, 320]) {
       await page.setViewportSize({ width: largeur, height: 800 });
-      for (const h of ['#/', '#/coach', '#/entrainement', '#/espace/placement', '#/espace/justesse', '#/espace/respiration', '#/espace/etendue', '#/espace/echauffement', '#/espace/enregistrements', '#/espace/chansons', '#/espace/chansons/nouvelle', '#/studio', '#/progression', '#/parametres']) {
+      for (const h of ['#/', '#/coach', '#/entrainement', '#/espace/placement', '#/espace/justesse', '#/espace/respiration', '#/espace/etendue', '#/espace/echauffement', '#/espace/styles', '#/espace/enregistrements', '#/espace/chansons', '#/espace/chansons/nouvelle', '#/studio', '#/progression', '#/parametres']) {
         await page.goto(URL + h);
         await page.waitForTimeout(50);
         const d = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
