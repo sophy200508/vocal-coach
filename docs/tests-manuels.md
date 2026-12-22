@@ -57,3 +57,17 @@ reprise après verrouillage OK en 0.3.1. Refus réel du micro : non testé.
 | 4.5 | Ne pas chanter après le modèle | « Pas assez de voix captée », aucun score |
 | 4.6 | Finir les 5 notes | Le bilan correspond à ce que tu as chanté |
 | 4.7 | Fermer et rouvrir l'app | La série est dans « Tes dernières séries » et dans Progrès |
+
+Résultat phase 4 (22/12/2026) : Sophy confirme que l'exercice de justesse marche (pas de détail par scénario).
+
+## Phase 5 — respiration, étendue, échauffement
+
+| N° | Action | Résultat attendu |
+|---|---|---|
+| 5.1 | Respiration → SSS, téléphone à 15-20 cm | Le chrono démarre avec le son et s'arrête à la fin ; durée crédible |
+| 5.2 | Refaire SSS en laissant le son faiblir | Le conseil parle du son qui faiblit ou varie |
+| 5.3 | ZZZ, puis Voyelle | Même fonctionnement ; faire SSS à la place de ZZZ doit être refusé |
+| 5.4 | Respiration guidée | Le cercle suit 5 respirations, l'écran reste allumé |
+| 5.5 | Notes graves et aiguës → glissade | Les notes détectées semblent réalistes |
+| 5.6 | Vers les aigus | Note modèle audible, « Facile » élargit la zone d'un demi-ton |
+| 5.7 | Échauffement | Les 5 étapes s'enchaînent, l'écran reste allumé |

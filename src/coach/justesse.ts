@@ -23,7 +23,8 @@ export const BASE_MAX = 72;
 
 export const borneNiveau = (n: number): number => Math.max(1, Math.min(NIVEAUX.length, Math.round(n)));
 
-export function notesSerie(niveau: number, base: number, alea: () => number = Math.random): number[] {
+/** `zone` : zone confortable mesurée ; les notes qui en sortent sont ramenées à son bord (jamais au-delà de la note de base). */
+export function notesSerie(niveau: number, base: number, alea: () => number = Math.random, zone?: { graveConf: number; aiguConf: number }): number[] {
   const n = NIVEAUX[borneNiveau(niveau) - 1]!;
   const e = [...n.ecarts];
   if (n.melange) {
@@ -32,7 +33,9 @@ export function notesSerie(niveau: number, base: number, alea: () => number = Ma
       [e[i], e[j]] = [e[j]!, e[i]!];
     }
   }
-  return e.map((x) => base + x);
+  const bas = zone ? Math.min(base, zone.graveConf) : -Infinity;
+  const haut = zone ? Math.max(base, zone.aiguConf) : Infinity;
+  return e.map((x) => Math.max(bas, Math.min(haut, base + x)));
 }
 
 export interface Conseil {

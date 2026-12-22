@@ -23,7 +23,7 @@ export const ESPACES: Espace[] = [
     mesure: ['Durée de chaque étape', 'Hauteur des glissades'],
     limites: ['L’application ne peut pas savoir si ta voix est « assez chaude » : c’est ton ressenti qui décide.'],
     phase: 5,
-    disponible: false,
+    disponible: true,
   },
   {
     id: 'justesse',
@@ -43,7 +43,7 @@ export const ESPACES: Espace[] = [
     mesure: ['Durée de l’expiration', 'Régularité du volume quand le signal le permet'],
     limites: ['Aucune mesure de capacité pulmonaire : un téléphone ne le permet pas.'],
     phase: 5,
-    disponible: false,
+    disponible: true,
   },
   {
     id: 'placement',
@@ -63,7 +63,7 @@ export const ESPACES: Espace[] = [
     mesure: ['Note la plus grave et la plus aiguë réellement détectées', 'Zone confortable', 'Hauteur des glissandos'],
     limites: ['L’application ne détecte pas la tension : au moindre inconfort, on s’arrête.'],
     phase: 5,
-    disponible: false,
+    disponible: true,
   },
   {
     id: 'styles',

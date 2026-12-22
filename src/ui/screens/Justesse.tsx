@@ -183,7 +183,7 @@ export function Justesse() {
 
   const commencer = async () => {
     if (base === null || !(await ouvrirMicro())) return;
-    const s = notesSerie(niveau, base);
+    const s = notesSerie(niveau, base, Math.random, (await lireReglages()).etendue);
     setSerie(s);
     setNotes([]);
     debutSerie.current = Date.now();

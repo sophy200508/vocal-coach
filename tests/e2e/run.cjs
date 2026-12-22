@@ -62,7 +62,7 @@ async function etape(nom, fn) {
     });
   }
 
-  const fiches = { '#/entrainement': ['Échauffement', 'Respiration', 'Placement vocal', 'Notes graves et aiguës', 'Entraînement par style'], '#/studio': ['Mes chansons', 'Mes enregistrements'] };
+  const fiches = { '#/entrainement': ['Placement vocal', 'Entraînement par style'], '#/studio': ['Mes chansons', 'Mes enregistrements'] };
   for (const [groupe, titres] of Object.entries(fiches)) {
     for (const titre of titres) {
       await etape(`Fiche ${titre} : ouverture, mention « À venir », retour`, async () => {
@@ -77,8 +77,8 @@ async function etape(nom, fn) {
       });
     }
   }
-  await page.goto(URL + '#/espace/respiration');
-  await photo('fiche-respiration');
+  await page.goto(URL + '#/espace/placement');
+  await photo('fiche-placement');
 
   await etape('Adresse inconnue : page introuvable et retour accueil', async () => {
     await page.goto(URL + '#/nimporte');
@@ -159,7 +159,7 @@ async function etape(nom, fn) {
   await etape('Aucun débordement horizontal (430 et 320 px)', async () => {
     for (const largeur of [430, 320]) {
       await page.setViewportSize({ width: largeur, height: 800 });
-      for (const h of ['#/', '#/coach', '#/entrainement', '#/espace/placement', '#/espace/justesse', '#/studio', '#/progression', '#/parametres']) {
+      for (const h of ['#/', '#/coach', '#/entrainement', '#/espace/placement', '#/espace/justesse', '#/espace/respiration', '#/espace/etendue', '#/espace/echauffement', '#/studio', '#/progression', '#/parametres']) {
         await page.goto(URL + h);
         await page.waitForTimeout(50);
         const d = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

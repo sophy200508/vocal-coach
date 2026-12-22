@@ -32,7 +32,9 @@ function seanceValide(v: unknown): v is Seance {
 function reglagesValides(v: unknown): v is Reglages {
   if (!estObjet(v) || typeof v.prenom !== 'string' || typeof v.creeLe !== 'string') return false;
   const j = v.justesse;
-  return j === undefined || (estObjet(j) && Number.isFinite(j.base) && Number.isFinite(j.niveau));
+  if (j !== undefined && !(estObjet(j) && Number.isFinite(j.base) && Number.isFinite(j.niveau))) return false;
+  const e = v.etendue;
+  return e === undefined || (estObjet(e) && [e.graveObs, e.aiguObs, e.graveConf, e.aiguConf].every(Number.isFinite));
 }
 
 /** Vérifie un texte de sauvegarde. Lève une erreur lisible si le fichier n'est pas utilisable. */

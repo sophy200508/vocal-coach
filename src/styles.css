@@ -125,3 +125,9 @@ li.ok { color: var(--juste); }
 li.ko { color: var(--alerte); }
 .rapport { margin: 0; padding: 12px; background: var(--fond); border: 1px solid var(--trait); border-radius: 12px; font-size: 12px; white-space: pre-wrap; word-break: break-word; -webkit-user-select: text; user-select: text; color: var(--texte-2); }
 .lecture p.neutre { color: var(--texte-2); min-height: 0; }
+.centre { align-items: center; text-align: center; }
+.centre .barre { width: 100%; }
+.centre .rangee { justify-content: center; }
+.bouton.large { width: 100%; justify-content: space-between; }
+.bulle { width: 200px; height: 200px; display: grid; place-items: center; }
+.bulle span { width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle, rgba(233, 184, 114, 0.45), rgba(233, 184, 114, 0.12)); border: 1px solid var(--or); transition: transform 120ms linear; }

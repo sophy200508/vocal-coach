@@ -10,6 +10,9 @@ import { Progression } from './ui/screens/Progression';
 import { Parametres } from './ui/screens/Parametres';
 import { Direct } from './ui/screens/Direct';
 import { Justesse } from './ui/screens/Justesse';
+import { Respiration } from './ui/screens/Respiration';
+import { EtendueVocale } from './ui/screens/EtendueVocale';
+import { Echauffement } from './ui/screens/Echauffement';
 
 const ONGLETS = [
   { chemin: '/', nom: 'Accueil', icone: Icone.accueil },
@@ -37,6 +40,9 @@ function Ecran({ chemin }: { chemin: string }) {
   if (chemin === '/parametres') return <Parametres />;
   if (chemin === '/direct') return <Direct />;
   if (chemin === '/espace/justesse') return <Justesse />;
+  if (chemin === '/espace/respiration') return <Respiration />;
+  if (chemin === '/espace/etendue') return <EtendueVocale />;
+  if (chemin === '/espace/echauffement') return <Echauffement />;
   if (chemin.startsWith('/espace/')) return <FicheEspace id={chemin.slice('/espace/'.length)} />;
   return (
     <div class="carte">
