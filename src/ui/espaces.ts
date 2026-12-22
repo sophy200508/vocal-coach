@@ -33,7 +33,7 @@ export const ESPACES: Espace[] = [
     mesure: ['Note chantée', 'Écart en cents avec la note visée', 'Stabilité de la tenue', 'Confiance de la détection'],
     limites: ['Si le signal est trop faible ou bruité, aucun score n’est donné.'],
     phase: 4,
-    disponible: false,
+    disponible: true,
   },
   {
     id: 'respiration',

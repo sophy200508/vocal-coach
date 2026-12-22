@@ -42,3 +42,18 @@ Dans l'app : onglet Exercices → « Analyse en direct ». Pièce calme, micro i
 | 3.9 | Toucher « Arrêter » | Retour au bouton « Activer le micro » ; le point orange du micro disparaît en haut de l'écran |
 | 3.10 | Toucher « Copier le rapport » (après 3.6) et coller le texte à Claude | Le texte se colle ; il contient la fréquence d'échantillonnage et les réglages du micro |
 | 3.11 | Refaire 3.1 à 3.3 dans l'app installée sur l'écran d'accueil | Même comportement que dans Safari |
+
+Résultat phase 3 (22/12/2026) : rapport 0.3.0 conforme (330/440/660 Hz à moins de 1 cent, 49 mesures/s) ;
+reprise après verrouillage OK en 0.3.1. Refus réel du micro : non testé.
+
+## Phase 4 — exercice de justesse
+
+| N° | Action | Résultat attendu |
+|---|---|---|
+| 4.1 | Exercices → Justesse → « Trouver ma note », chanter un « a » facile 3 s | Une note de départ s'affiche et te paraît confortable |
+| 4.2 | « Commencer » | La note modèle s'entend bien au haut-parleur, puis « À toi, chante ! » |
+| 4.3 | Chanter la note | Le point bouge avec la voix ; un résultat et une consigne s'affichent |
+| 4.4 | Chanter exprès trop bas, puis trop haut (« Recommencer ») | « Trop grave », puis « Trop aiguë » |
+| 4.5 | Ne pas chanter après le modèle | « Pas assez de voix captée », aucun score |
+| 4.6 | Finir les 5 notes | Le bilan correspond à ce que tu as chanté |
+| 4.7 | Fermer et rouvrir l'app | La série est dans « Tes dernières séries » et dans Progrès |

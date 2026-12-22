@@ -28,7 +28,7 @@ export function Accueil() {
         {nbSeances === null ? (
           <p>Lecture des données…</p>
         ) : nbSeances === 0 ? (
-          <p>Aucune séance enregistrée pour l’instant. Les exercices avec analyse de la voix arrivent dans les prochaines versions.</p>
+          <p>Aucune séance enregistrée pour l’instant. Commence par l’exercice de justesse, dans l’onglet Exercices.</p>
         ) : (
           <>
             <span class="chiffre">{nbSeances}</span>

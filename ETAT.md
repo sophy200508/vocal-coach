@@ -1,40 +1,37 @@
 # ETAT — VOCAL COACH
 
-Mise à jour : 2026-12-22 · Dépôt : github.com/sophy200508/vocal-coach (main) · v0.3.1
+Mise à jour : 2026-12-22 · Dépôt : github.com/sophy200508/vocal-coach (main) · v0.4.0
 Site : https://sophy200508.github.io/vocal-coach/
 
 ## Avancement
-- PHASE 1 : validée. PHASE 2 : VALIDÉE IPHONE le 21/12 (ouverture, onglets, installation,
-  prénom conservé, mode avion). Non testés sur iPhone : sauvegarde/restauration, effacement, stockage.
-- PHASE 3 (micro + détection) : détection VALIDÉE IPHONE ; reprise après interruption À REVALIDER.
-- PHASES 4 à 10 : NON COMMENCÉES — bloquées tant que la phase 3 n'est pas validée sur iPhone.
+- PHASE 1 : validée. PHASE 2 : VALIDÉE IPHONE (sauvegarde, effacement, stockage : non testés iPhone).
+- PHASE 3 (micro + détection) : VALIDÉE IPHONE le 22/12.
+- PHASE 4 (justesse) : développée, testée Chromium, À VALIDER SUR IPHONE.
+- PHASES 5 à 10 : non commencées.
 
-## Phase 3 — ce qui existe
-- Moteur YIN (`src/audio/pitch/`), dans un AudioWorklet (`src/audio/capture/processeur.ts`).
-- Capture micro (`micro.ts`) : erreurs de permission, interruptions, reprise, écran maintenu allumé.
-- Écran « Analyse en direct » (`src/ui/screens/Direct.tsx`) : note, Hz, cents, confiance, niveau,
-  courbe 8 s, stabilité, étendue observée, vérification par 3 sons (330/440/660 Hz), rapport à copier.
+## Phase 3 — preuve iPhone
+- Rapport 0.3.0 : 48 kHz, 49 mesures/s, 330/440/660 Hz à moins de 1 cent. Reprise après verrouillage OK (0.3.1).
+- iOS n'indique pas l'état de la réduction de bruit ni du gain auto : à surveiller pour le souffle (SSS).
+
+## Phase 4 — ce qui existe
+- `src/audio/pitch/tenue.ts` : écoute d'une note, évaluation (écart médian, octave, stabilité, dérive).
+- `src/coach/justesse.ts` : 4 niveaux (±35 → ±25 cents), conseils, adaptation (≥ 4 justes monte, ≤ 1 descend).
+- `src/ui/screens/Justesse.tsx` : trouver sa note, écouter → chanter → résultat, bilan, historique.
+- Notes à 5 demi-tons au plus de la note confortable mesurée ; toute note peut être passée.
 
 ## Tests réellement effectués
-- Vitest 30/30 : erreur < 5 cents de 65 à 1046 Hz (44,1 et 48 kHz, sinus et sons riches),
-  bruit 20 dB, 16 kHz, silence/bruit refusés, glissando, vibrato, lissage, vérification.
-- Chromium 38/38 (`npm run e2e`) : faux micro 220 → 330 Hz reconnu (La2, Mi3), ~50 mesures/s,
-  silence, refus et micro muet SIMULÉS, arrêt/redémarrage, rapport copié + toute la phase 2.
-- Coût sur ce serveur : ~1,2 ms par mesure (budget : une toutes les 20 ms).
-- iPhone (rapport v0.3.0, app installée, 22/12) : micro à 48 kHz, 49 mesures/s, 330/440/660 Hz
-  mesurés à 0,6 cent près au plus. Écho désactivé ; réduction de bruit et gain auto : non indiqués par iOS.
-
-## Défauts trouvés par ce rapport, corrigés en 0.3.1 (testés Chromium seulement)
-- « Reprendre » sans effet si le micro restait muet : relance désormais une vraie capture.
-- Les sons de vérification entraient dans l'étendue (Mi4 = 660 Hz) : ils sont exclus.
+- Vitest 42/42. Chromium 37/37 (général) + 10/10 (justesse, faux micro La2 constant).
+- Simulés seulement : refus du micro, coupure pendant l'exercice.
+- Validé iPhone pour la phase 4 : RIEN.
 
 ## Reste à tester sur iPhone (Sophy)
-- Verrouillage 5 s puis reprise (3.8), étendue avec la voix seule. Vrai refus de micro : jamais testé.
+- Scénarios 4.1 à 4.7 de docs/tests-manuels.md. Inconnues : volume du modèle au haut-parleur,
+  confort des notes proposées, difficulté des tolérances pour une débutante.
 
 ## Décisions
-- Notation française (La3 = 440 Hz) avec Hz affichés. Seuils : clarté ≥ 0,8, niveau ≥ −50 dB.
+- Notation française (La3 = 440 Hz). Une note chantée à l'octave est signalée à part, jamais « juste ».
+- Une note non mesurée ou passée ne compte pas dans le score ni dans le niveau.
 - Pages est resté en mode « branche » : le déploiement attend la publication automatique et passe après.
 
 ## Prochaine étape exacte
-Sophy revérifie la reprise après verrouillage (v0.3.1). Corriger si besoin.
-Seulement après validation : PHASE 4 (exercices de justesse, note cible, écouter → chanter).
+Retour iPhone de Sophy sur la phase 4, corrections, puis PHASE 5 (respiration et étendue vocale).

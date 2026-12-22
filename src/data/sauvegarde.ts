@@ -30,7 +30,9 @@ function seanceValide(v: unknown): v is Seance {
 }
 
 function reglagesValides(v: unknown): v is Reglages {
-  return estObjet(v) && typeof v.prenom === 'string' && typeof v.creeLe === 'string';
+  if (!estObjet(v) || typeof v.prenom !== 'string' || typeof v.creeLe !== 'string') return false;
+  const j = v.justesse;
+  return j === undefined || (estObjet(j) && Number.isFinite(j.base) && Number.isFinite(j.niveau));
 }
 
 /** Vérifie un texte de sauvegarde. Lève une erreur lisible si le fichier n'est pas utilisable. */

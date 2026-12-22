@@ -124,3 +124,4 @@ input[type='text']:focus { outline: 2px solid var(--or); outline-offset: 1px; }
 li.ok { color: var(--juste); }
 li.ko { color: var(--alerte); }
 .rapport { margin: 0; padding: 12px; background: var(--fond); border: 1px solid var(--trait); border-radius: 12px; font-size: 12px; white-space: pre-wrap; word-break: break-word; -webkit-user-select: text; user-select: text; color: var(--texte-2); }
+.lecture p.neutre { color: var(--texte-2); min-height: 0; }

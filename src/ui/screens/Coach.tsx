@@ -7,8 +7,8 @@ export function Coach() {
         <p class="intro">Le coach expliquera chaque erreur détectée, donnera une consigne précise et proposera l’exercice suivant.</p>
       </section>
       <section class="carte">
-        <span class="badge">À venir · après validation du micro sur ton iPhone</span>
-        <p>Le coach ne peut rien dire d’honnête tant que l’analyse de ta voix n’est pas en place et vérifiée. Il n’affichera donc aucun conseil personnalisé d’ici là.</p>
+        <span class="badge">À venir · étape 7 sur 10</span>
+        <p>Pour l’instant, tu reçois des conseils écrits après chaque note dans l’exercice de justesse. Le coach complet, avec sa voix et un parcours adapté, n’est pas encore disponible.</p>
       </section>
       <section class="carte">
         <h2>Ses règles</h2>

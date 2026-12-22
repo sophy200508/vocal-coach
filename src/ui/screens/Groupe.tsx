@@ -20,7 +20,7 @@ export function Groupe({ groupe }: { groupe: 'entrainement' | 'studio' }) {
           <a class="carte lien" href="#/direct" data-test="lien-direct">
             <span class="texte">
               <h3>Analyse en direct</h3>
-              <span class="badge pret" style="align-self:flex-start">Disponible · à valider sur iPhone</span>
+              <span class="badge pret" style="align-self:flex-start">Disponible</span>
             </span>
             <span class="chevron"><Icone.chevron /></span>
           </a>

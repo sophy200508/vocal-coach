@@ -1,14 +1,14 @@
 {
   "name": "vocal-coach",
   "private": true,
-  "version": "0.3.1",
+  "version": "0.4.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --port 4173 --strictPort",
     "test": "vitest run",
-    "e2e": "node tests/e2e/run.cjs"
+    "e2e": "node tests/e2e/run.cjs && node tests/e2e/justesse.cjs"
   },
   "dependencies": {
     "idb": "^8.0.4",

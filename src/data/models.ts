@@ -4,6 +4,8 @@ export interface Reglages {
   prenom: string;
   /** Date ISO de première ouverture. */
   creeLe: string;
+  /** Exercice de justesse : note confortable mesurée (MIDI) et niveau atteint. */
+  justesse?: { base: number; niveau: number };
 }
 
 /** Une séance d'exercice. Les mesures viennent uniquement du moteur audio (phase 3+). */

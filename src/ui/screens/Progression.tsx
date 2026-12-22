@@ -29,6 +29,7 @@ export function Progression() {
             {seances.map((s) => (
               <li key={s.id}>
                 {formatDate.format(new Date(s.date))} — {espaceParId(s.espace)?.titre ?? s.espace} · {s.exercice} · {Math.round(s.dureeS)} s
+                {typeof s.mesures.notesJustes === 'number' && ` · ${s.mesures.notesJustes}/${s.mesures.notesMesurees} notes justes`}
               </li>
             ))}
           </ul>

@@ -5,23 +5,13 @@ import { hzVersMidi, nomNote, noteLaPlusProche } from '../../audio/pitch/notes';
 import { LissageMedian, stabilite } from '../../audio/pitch/stats';
 import type { Trame } from '../../audio/pitch/types';
 import { jouerTon } from '../../audio/synth/ton';
+import { ERREURS_MICRO } from '../erreursMicro';
 import { Icone } from '../icones';
 
 const DUREE_TRACE_S = 8;
 const TOLERANCE_CENTRE_CENTS = 20;
 /** Durée minimale de tenue pour qu'une note compte dans l'étendue observée. */
 const TENUE_MIN_TRAMES = 15;
-
-const ERREURS: Record<CodeErreurMicro, { titre: string; aide: string }> = {
-  refuse: {
-    titre: 'Accès au micro refusé',
-    aide: 'Ouvre Réglages de l’iPhone → Apps → Safari → Micro et choisis « Autoriser » ou « Demander ». Reviens ensuite ici et réessaie.',
-  },
-  absent: { titre: 'Aucun micro trouvé', aide: 'Vérifie qu’aucun accessoire audio défectueux n’est branché, puis réessaie.' },
-  occupe: { titre: 'Micro indisponible', aide: 'Une autre application utilise peut-être le micro (appel, dictaphone). Ferme-la puis réessaie.' },
-  'non-supporte': { titre: 'Navigateur non compatible', aide: 'L’analyse demande Safari à jour sur iPhone, ouvert en https.' },
-  inconnu: { titre: 'Le micro n’a pas pu démarrer', aide: 'Réessaie. Si le problème continue, copie le rapport ci-dessous et transmets-le.' },
-};
 
 interface Affichage {
   voisee: boolean;
@@ -319,8 +309,8 @@ export function Direct() {
 
       {erreur && (
         <section class="carte" data-test="erreur-micro" role="alert">
-          <h2>{ERREURS[erreur].titre}</h2>
-          <p>{ERREURS[erreur].aide}</p>
+          <h2>{ERREURS_MICRO[erreur].titre}</h2>
+          <p>{ERREURS_MICRO[erreur].aide}</p>
           {detailErreur && <p class="discret">Détail technique : {detailErreur}</p>}
         </section>
       )}
