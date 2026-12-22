@@ -20,8 +20,7 @@ Site : https://sophy200508.github.io/vocal-coach/
   bruit 20 dB, 16 kHz, silence/bruit refusés, glissando, vibrato, lissage, vérification.
 - Chromium 38/38 (`npm run e2e`) : faux micro 220 → 330 Hz reconnu (La2, Mi3), ~50 mesures/s,
   silence, refus et micro muet SIMULÉS, arrêt/redémarrage, rapport copié + toute la phase 2.
-- Coût mesuré sur ce serveur : ~1,2 ms par mesure (budget AudioWorklet : 2,7 ms). iPhone : non mesuré ;
-  indice à lire dans le rapport : « Mesures par seconde » doit rester proche de 50.
+- Coût sur ce serveur : ~1,2 ms par mesure (budget : une toutes les 20 ms).
 - iPhone (rapport v0.3.0, app installée, 22/12) : micro à 48 kHz, 49 mesures/s, 330/440/660 Hz
   mesurés à 0,6 cent près au plus. Écho désactivé ; réduction de bruit et gain auto : non indiqués par iOS.
 
