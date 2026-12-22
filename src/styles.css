@@ -155,3 +155,24 @@ thead th { border-top: 0; font-weight: 600; }
 .miroir .bouton { position: absolute; right: 10px; bottom: 10px; z-index: 1; }
 .miroir::after { content: ''; position: absolute; inset: 0 50% 0 auto; border-left: 1px dashed rgb(244 237 228 / 45%); }
 .carte .consigne { color: var(--texte); font-size: 18px; }
+.objectifs, .criteres { list-style: none; }
+.carte ul.objectifs, .carte ul.criteres { padding: 0; gap: 14px; }
+.carte ul.criteres { gap: 8px; }
+.objectifs li { display: flex; flex-direction: column; gap: 6px; }
+.objectifs .tete { display: flex; justify-content: space-between; gap: 12px; color: var(--texte); }
+.objectifs strong { white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
+.objectifs a, .criteres a { color: var(--texte); text-underline-offset: 3px; text-decoration-color: var(--or-fonce); }
+.jauge { height: 6px; border-radius: 3px; background: var(--trait); overflow: hidden; }
+.jauge span { display: block; height: 100%; border-radius: 3px; background: var(--or); }
+.criteres li { display: grid; grid-template-columns: 18px 1fr auto; gap: 6px; }
+.criteres .ok > span:first-child { color: var(--juste); }
+.etape .pastille.pleine { background: var(--or); }
+.mini .valeur strong { color: var(--texte); font-size: 22px; font-weight: 600; margin-right: 6px; }
+.mini svg { display: block; width: 100%; height: auto; margin-top: 8px; touch-action: pan-y; }
+.mini .axe { stroke: var(--trait); stroke-width: 1; }
+.mini .trait { fill: none; stroke: var(--or); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.mini .point { fill: var(--or); stroke: var(--surface); stroke-width: 2; }
+.notes { display: flex; flex-wrap: wrap; gap: 8px; }
+.notes span { display: flex; flex-direction: column; align-items: center; min-width: 62px; padding: 8px; border: 1px solid var(--trait); border-radius: 12px; font-size: 13px; color: var(--texte-2); }
+.notes strong { color: var(--texte); font-size: 16px; }
+.notes .ok { border-color: var(--juste); }

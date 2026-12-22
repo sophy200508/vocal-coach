@@ -115,3 +115,15 @@ Résultat phase 7 (22/12/2026) : Sophy confirme que la phase 7 marche (pas de d�
 | 8.4 | Changer d'onglet | Le point vert de l'iPhone disparaît |
 | 8.5 | Rallumer, passer dans une autre app, revenir | Caméra coupée, bouton pour la rallumer |
 | 8.6 | Ensuite, faire une note en Justesse | Le micro fonctionne toujours |
+
+Résultat phase 8 (22/12/2026) : Sophy confirme que la phase 8 marche (pas de détail par scénario).
+
+## Phase 9 — progrès, objectifs, parcours
+
+| N° | Action | Résultat attendu |
+|---|---|---|
+| 9.1 | Onglet Progrès | Les séances des jours passés sont là, les chiffres semblent justes |
+| 9.2 | Glisser le doigt sur une courbe | La valeur et la date changent, la page défile encore normalement |
+| 9.3 | Faire une série de justesse, revenir dans Progrès | Objectif « justesse », courbe et notes mis à jour |
+| 9.4 | Accueil → Ton parcours | Étape en cours et critères cohérents avec ce qui a été fait |
+| 9.5 | Réglages → Créer une sauvegarde → Enregistrer dans Fichiers | Un fichier est créé (jamais testé jusqu'ici) |

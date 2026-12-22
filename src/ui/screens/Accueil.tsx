@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
-import { compterSeances, lireReglages } from '../../data/db';
-import { PROGRAMME } from '../../coach/programme';
+import { lireReglages, listerPrises, listerSeances } from '../../data/db';
+import { etatParcours, type EtatParcours } from '../../coach/programme';
+import { Parcours } from '../Parcours';
 
 function estInstallee(): boolean {
   return window.matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
@@ -8,11 +9,15 @@ function estInstallee(): boolean {
 
 export function Accueil() {
   const [prenom, setPrenom] = useState('');
+  const [parcours, setParcours] = useState<EtatParcours | null>(null);
   const [nbSeances, setNbSeances] = useState<number | null>(null);
 
   useEffect(() => {
     void lireReglages().then((r) => setPrenom(r.prenom));
-    void compterSeances().then(setNbSeances);
+    void Promise.all([listerSeances(), listerPrises()]).then(([s, p]) => {
+      setNbSeances(s.length);
+      setParcours(etatParcours(s, p));
+    });
   }, []);
 
   return (
@@ -46,25 +51,7 @@ export function Accueil() {
         </section>
       )}
 
-      <section class="carte">
-        <h2>Ton parcours</h2>
-        <p>Tu avanceras selon tes résultats réels, pas seulement selon le calendrier.</p>
-        <div>
-          {PROGRAMME.map((b, i) => (
-            <div class="etape" key={b.titre}>
-              <div class="rail">
-                <span class="pastille" />
-                {i < PROGRAMME.length - 1 && <span class="fil" />}
-              </div>
-              <div class="contenu">
-                <span class="quand">{b.semaines}</span>
-                <h3>{b.titre}</h3>
-                <ul>{b.objectifs.map((o) => <li key={o}>{o}</li>)}</ul>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      {parcours && <Parcours etat={parcours} />}
     </>
   );
 }

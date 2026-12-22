@@ -2,6 +2,7 @@
 // puis compose la séance du jour. Sans mesure, il le dit et propose de mesurer.
 import { mediane } from '../audio/pitch/stats';
 import type { Reglages, Seance } from '../data/models';
+import { etatParcours } from './programme';
 
 export interface Constat {
   id: 'repos' | 'justesse' | 'tendance' | 'stabilite' | 'souffle' | 'etendue';
@@ -28,7 +29,13 @@ export function ecartsSignes(s: Seance): number[] {
   return String(s.mesures.detail ?? '').split(' ').map((n) => n.split(':')).filter(([, v, c]) => c !== undefined && v !== 'octave').map(([, , c]) => Number(c)).filter(Number.isFinite);
 }
 
-function besoinRepos(seances: Seance[], maintenant: Date): boolean {
+/** Réglages tels qu'ils étaient à une date : ignore une étendue mesurée pour la première fois depuis. */
+export function reglagesAvant(seances: Seance[], reglages: Reglages, date: Date): Reglages {
+  const mesures = seances.filter((s) => s.espace === 'etendue');
+  return mesures.length && mesures.every((s) => new Date(s.date) >= date) ? { ...reglages, etendue: undefined } : reglages;
+}
+
+export function besoinRepos(seances: Seance[], maintenant: Date): boolean {
   const recentes = seances.filter((s) => maintenant.getTime() - Date.parse(s.date) < 2 * JOUR_MS);
   return recentes.some((s) => s.mesures.ressenti === 'gene' || s.mesures.ressenti === 'fatiguee');
 }
@@ -114,13 +121,15 @@ const TITRES: Record<string, string> = {
   echauffement: 'Échauffement', justesse: 'Justesse', respiration: 'Respiration', placement: 'Placement vocal', etendue: 'Notes graves et aiguës', styles: 'Entraînement par style',
 };
 
-/** Séance du jour : échauffement, les deux priorités, puis l'espace travaillé il y a le plus longtemps. */
+/** Séance du jour : échauffement, les deux priorités, le parcours, puis l'espace travaillé il y a le plus longtemps. */
 export function seanceDuJour(seances: Seance[], reglages: Reglages, maintenant = new Date()): EtapeJour[] {
   const jour = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
   const estAujourdhui = (s: Seance) => jour(new Date(s.date)) === jour(maintenant);
   // Le plan se calcule sur les jours précédents : il ne change pas au fil de la séance.
   // Exception : une gêne signalée aujourd'hui compte tout de suite.
-  const constats = besoinRepos(seances, maintenant) ? analyserParcours(seances, reglages, maintenant) : analyserParcours(seances.filter((s) => !estAujourdhui(s)), reglages, maintenant);
+  const avant = seances.filter((s) => !estAujourdhui(s));
+  const minuit = new Date(maintenant.getFullYear(), maintenant.getMonth(), maintenant.getDate());
+  const constats = besoinRepos(seances, maintenant) ? analyserParcours(seances, reglages, maintenant) : analyserParcours(avant, reglagesAvant(seances, reglages, minuit), maintenant);
   const faits = new Set(seances.filter(estAujourdhui).map((s) => s.espace));
   const etape = (espace: string, pourquoi: string): EtapeJour => ({ espace, titre: TITRES[espace]!, pourquoi, faite: faits.has(espace) });
   if (constats[0]?.id === 'repos') return [etape('respiration', 'Repos vocal : seulement la respiration guidée.')];
@@ -128,6 +137,10 @@ export function seanceDuJour(seances: Seance[], reglages: Reglages, maintenant =
   const plan = [etape('echauffement', 'Toujours en premier, pour chanter sans forcer.')];
   for (const c of constats) {
     if (plan.length < 3 && !plan.some((e) => e.espace === c.espace)) plan.push(etape(c.espace, c.titre));
+  }
+  // Ensuite, ce qui manque pour l'étape en cours du parcours.
+  for (const c of etatParcours(avant, []).criteres) {
+    if (!c.atteint && c.espace in TITRES && plan.length < 4 && !plan.some((e) => e.espace === c.espace)) plan.push(etape(c.espace, `Pour ton parcours : ${c.texte.charAt(0).toLowerCase()}${c.texte.slice(1)}.`));
   }
   const derniere = (e: string) => Math.max(0, ...seances.filter((s) => s.espace === e && !estAujourdhui(s)).map((s) => Date.parse(s.date)));
   const reste = ['justesse', 'respiration', 'placement', 'styles', 'etendue'].filter((e) => !plan.some((p) => p.espace === e)).sort((a, b) => derniere(a) - derniere(b));
