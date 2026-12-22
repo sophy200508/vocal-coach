@@ -18,6 +18,7 @@ import { Enregistrements } from './ui/screens/Enregistrements';
 import { Chansons } from './ui/screens/Chansons';
 import { Placement } from './ui/screens/Placement';
 import { Styles } from './ui/screens/Styles';
+import { Miroir } from './ui/screens/Miroir';
 
 const ONGLETS = [
   { chemin: '/', nom: 'Accueil', icone: Icone.accueil },
@@ -51,6 +52,7 @@ function Ecran({ chemin }: { chemin: string }) {
   if (chemin.startsWith('/espace/chansons')) return <Chansons id={chemin.split('/')[3] ?? null} />;
   if (chemin === '/espace/echauffement') return <Echauffement />;
   if (chemin === '/espace/placement') return <Placement />;
+  if (chemin === '/espace/miroir') return <Miroir />;
   if (chemin === '/espace/styles') return <Styles />;
   return (
     <div class="carte">

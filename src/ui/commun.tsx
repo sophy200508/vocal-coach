@@ -47,6 +47,7 @@ export function CartePause({ raison, reprendre, arreter }: { raison: string; rep
 export function resumeSeance(s: Seance): string {
   const m = s.mesures;
   if (typeof m.notesJustes === 'number') return `${m.notesJustes}/${m.notesMesurees} notes justes`;
+  if (typeof m.pointsOk === 'number') return `${m.pointsOk}/${m.pointsTotal} points en place`;
   if (typeof m.expirationS === 'number') return `${secondes(m.expirationS)} de souffle`;
   if (typeof m.autoEvaluation === 'string') return `ressenti : ${m.autoEvaluation.toLowerCase()}`;
   if (s.exercice === 'Voyelles tenues') return `variation ±${m.stabiliteCents} cents`;

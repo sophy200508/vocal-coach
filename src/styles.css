@@ -149,3 +149,9 @@ thead th { border-top: 0; font-weight: 600; }
 .suite .actif { border-color: var(--or); background: var(--or); color: #1b130a; font-weight: 600; }
 .carte ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
 .carte ol li { font-size: 17px; color: var(--texte); }
+.miroir { position: relative; border-radius: var(--rayon); overflow: hidden; background: #000; border: 1px solid var(--trait); }
+.miroir[hidden] { display: none; }
+.miroir video { display: block; width: 100%; height: 38vh; object-fit: cover; transform: scaleX(-1); }
+.miroir .bouton { position: absolute; right: 10px; bottom: 10px; z-index: 1; }
+.miroir::after { content: ''; position: absolute; inset: 0 50% 0 auto; border-left: 1px dashed rgb(244 237 228 / 45%); }
+.carte .consigne { color: var(--texte); font-size: 18px; }

@@ -102,3 +102,16 @@ Résultat phase 6 (22/12/2026) : Sophy confirme que la phase 6 marche (pas de d�
 | 7.6 | Placement → voyelles tenues | « i, é, a, o, ou » défilent, stabilité mesurée |
 | 7.7 | Styles → Ballade puis Jazz | Motif entendu, note éclairée, résultat note par note |
 | 7.8 | Réglages → « Couper la voix », refaire un exercice | Plus de lecture automatique |
+
+Résultat phase 7 (22/12/2026) : Sophy confirme que la phase 7 marche (pas de détail par scénario).
+
+## Phase 8 — miroir et posture
+
+| N° | Action | Résultat attendu |
+|---|---|---|
+| 8.1 | Exercices → Miroir et posture | Aucune demande de caméra à l'ouverture |
+| 8.2 | « Allumer la caméra », accepter | Son image s'affiche dans la page (pas en plein écran), comme dans un miroir |
+| 8.3 | « Commencer la liste », répondre aux 6 points | Image et boutons visibles ensemble, bilan exact |
+| 8.4 | Changer d'onglet | Le point vert de l'iPhone disparaît |
+| 8.5 | Rallumer, passer dans une autre app, revenir | Caméra coupée, bouton pour la rallumer |
+| 8.6 | Ensuite, faire une note en Justesse | Le micro fonctionne toujours |

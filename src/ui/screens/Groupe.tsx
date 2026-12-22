@@ -2,7 +2,7 @@ import { ESPACES } from '../espaces';
 import { Icone } from '../icones';
 
 const TEXTES = {
-  entrainement: { sur: 'Exercices', titre: 'S’entraîner', intro: 'Six espaces de travail, de l’échauffement aux styles musicaux.' },
+  entrainement: { sur: 'Exercices', titre: 'S’entraîner', intro: 'Tes espaces de travail, de la posture aux styles musicaux.' },
   studio: { sur: 'Studio', titre: 'Chansons et enregistrements', intro: 'Tes prises et tes propres chansons, conservées sur ton iPhone.' },
 } as const;
 
