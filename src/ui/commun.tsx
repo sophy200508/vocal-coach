@@ -51,6 +51,8 @@ export function resumeSeance(s: Seance): string {
   if (typeof m.expirationS === 'number') return `${secondes(m.expirationS)} de souffle`;
   if (typeof m.autoEvaluation === 'string') return `ressenti : ${m.autoEvaluation.toLowerCase()}`;
   if (s.exercice === 'Voyelles tenues') return `variation ±${m.stabiliteCents} cents`;
+  if (typeof m.gainDb === 'number') return `volume ${m.gainDb >= 0 ? '+' : ''}${m.gainDb} dB, ${m.reussi ? 'maîtrisé' : 'à retravailler'}`;
+  if (m.ressenti === 'gene' && s.exercice === 'Crescendo doux') return 'gêne signalée';
   if (typeof m.zone === 'string') return `zone confortable ${m.zone}`;
   return `${Math.round(s.dureeS)} s`;
 }

@@ -82,8 +82,9 @@ describe('parcours', () => {
     const suite = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16].flatMap((j) => [serie(j, 5, 3), souffle(j, 9)]);
     const placement = ['Résonance « mmm »', 'Test du nez pincé', 'Articulation'].map((e) => s(16, 'placement', { autoEvaluation: 'ok' }, e));
     const voyelles = [1, 2, 3].map(() => s(16, 'placement', { stabiliteCents: 12 }, 'Voyelles tenues'));
+    const cres = [1, 2].map(() => s(16, 'placement', { gainDb: 8, reussi: 1 }, 'Crescendo doux'));
     const styles = ['Pop', 'Jazz', 'Rock'].map((e) => s(16, 'styles', { notesJustes: 5, notesMesurees: 5 }, e));
-    const tout = [...bloc1, ...suite, ...placement, ...voyelles, s(16, 'etendue', { graveConf: 50, aiguConf: 62 }), ...styles];
+    const tout = [...bloc1, ...suite, ...placement, ...voyelles, ...cres, s(16, 'etendue', { graveConf: 50, aiguConf: 62 }), ...styles];
     expect(etatParcours(tout, []).etape).toBe(3);
     const p = { chansonId: 'c' } as Prise;
     expect(etatParcours(tout, [p, p])).toEqual({ etape: PROGRAMME.length, criteres: [] });

@@ -5,6 +5,7 @@ import { jouerModele } from '../../audio/synth/ton';
 import type { Conseil } from '../../coach/justesse';
 import { conseiller } from '../../coach/justesse';
 import { EXERCICES_PLACEMENT, VOYELLES, type ExerciceGuide } from '../../coach/placement';
+import { CRESCENDO_S, conseillerCrescendo, mesurerCrescendo } from '../../coach/puissance';
 import { parler, taire } from '../../coach/voix';
 import { ajouterSeance, lireReglages } from '../../data/db';
 import { CarteErreurMicro, CartePause, Entete, nouvelId, pause } from '../commun';
@@ -12,6 +13,8 @@ import { useMicro } from '../useMicro';
 
 const VOYELLE_S = 1.2;
 const TOLERANCE = 50;
+type Mode = 'voyelles' | 'crescendo';
+const PALIERS = ['doux', 'plus plein', 'facile'];
 type Phase = 'accueil' | 'guide' | 'reponse' | 'demarrage' | 'modele' | 'chante' | 'resultat' | 'pause';
 
 export function Placement() {
@@ -19,6 +22,8 @@ export function Placement() {
   const [exo, setExo] = useState<ExerciceGuide | null>(null);
   const [base, setBase] = useState<number | null>(null);
   const [voyelle, setVoyelle] = useState(-1);
+  const [mode, setMode] = useState<Mode>('voyelles');
+  const modeVif = useRef<Mode>('voyelles');
   const [conseil, setConseil] = useState<Conseil | null>(null);
   const [message, setMessage] = useState('');
   const [raison, setRaison] = useState('');
@@ -46,7 +51,8 @@ export function Placement() {
         if (!e) return;
         const etat = e.ajouter(t);
         const d = e.trames[0]?.t;
-        setVoyelle(d === undefined ? -1 : Math.min(VOYELLES.length - 1, Math.floor((t.t - d) / VOYELLE_S)));
+        const [n, duree] = modeVif.current === 'voyelles' ? [VOYELLES.length, VOYELLE_S] : [PALIERS.length, CRESCENDO_S / PALIERS.length];
+        setVoyelle(d === undefined ? -1 : Math.min(n - 1, Math.floor((t.t - d) / duree)));
         if (etat === 'fini' || etat === 'rien') {
           ecoute.current = null;
           finir(e);
@@ -64,6 +70,15 @@ export function Placement() {
 
   const finir = (e: EcouteNote) => {
     micro.arreter();
+    if (modeVif.current === 'crescendo') {
+      const m = mesurerCrescendo(e.trames, midiVersHz(base!));
+      const c = conseillerCrescendo(m);
+      setConseil(c);
+      setPhase('resultat');
+      parler(`${c.titre}. ${c.consigne}`);
+      if (m) void enregistrer('Crescendo doux', { gainDb: Math.round(m.gainDb), deriveCents: Math.round(m.deriveCents), reussi: m.reussi ? 1 : 0 });
+      return;
+    }
     const r = evaluerNote(e.trames, midiVersHz(base!), TOLERANCE);
     const c: Conseil = r.verdict !== 'insuffisant' && r.stabiliteCents !== null
       ? {
@@ -78,8 +93,10 @@ export function Placement() {
     if (r.verdict !== 'insuffisant') void enregistrer('Voyelles tenues', { stabiliteCents: Math.round(r.stabiliteCents ?? 0), ecartCents: Math.round(r.cents!), octaves: r.octaves });
   };
 
-  const voyelles = async () => {
+  const chanter = async (m: Mode) => {
     taire();
+    modeVif.current = m;
+    setMode(m);
     ecoute.current = null;
     const id = ++jeton.current;
     debut.current = Date.now();
@@ -91,7 +108,7 @@ export function Placement() {
     await pause(400);
     if (id !== jeton.current) return;
     setVoyelle(-1);
-    ecoute.current = new EcouteNote(VOYELLES.length * VOYELLE_S);
+    ecoute.current = new EcouteNote(m === 'voyelles' ? VOYELLES.length * VOYELLE_S : CRESCENDO_S);
     setPhase('chante');
   };
 
@@ -109,6 +126,12 @@ export function Placement() {
     setPhase('reponse');
     parler(r.conseil);
     void enregistrer(exo!.titre, { autoEvaluation: r.texte, ...(r.gene ? { ressenti: 'gene' } : {}) });
+  };
+
+  const signalerGene = () => {
+    void enregistrer('Crescendo doux', { ressenti: 'gene' });
+    quitter();
+    setMessage('C’est noté. Repose ta voix : le coach allège ta séance. Si la gêne dure plusieurs jours, consulte un médecin ou un phoniatre.');
   };
 
   const quitter = () => {
@@ -134,8 +157,16 @@ export function Placement() {
             <p>Enchaîne « i, é, a, o, ou » sur une seule note, sans reprendre d’air. L’application mesure si ta hauteur reste stable.</p>
             {base === null
               ? <a class="bouton" href="#/espace/justesse">D’abord, trouver ma note</a>
-              : <div class="rangee"><button class="bouton principal" onClick={() => void voyelles()}>Commencer les voyelles</button></div>}
+              : <div class="rangee"><button class="bouton principal" onClick={() => void chanter('voyelles')}>Commencer les voyelles</button></div>}
           </section>
+          {base !== null && (
+            <section class="carte" data-test="crescendo">
+              <h2>Crescendo doux</h2>
+              <p>Tiens « a » cinq secondes : commence tout doucement, puis laisse le son devenir plus plein, sans jamais pousser. L’application compare le volume du début et de la fin, et vérifie que la note ne bouge pas.</p>
+              <p class="discret">Garde le téléphone à la même distance. Arrête-toi dès que ça tire.</p>
+              <div class="rangee"><button class="bouton principal" onClick={() => void chanter('crescendo')}>Commencer le crescendo</button></div>
+            </section>
+          )}
           <p class="discret">La nasalité, la tension et le placement ne se mesurent pas de façon fiable avec un téléphone. Pour ces points, c’est toi qui évalues.</p>
         </>
       )}
@@ -149,12 +180,12 @@ export function Placement() {
         </section>
       )}
       {phase === 'demarrage' && <section class="carte"><p role="status">Démarrage du micro…</p></section>}
-      {phase === 'pause' && <CartePause raison={raison} reprendre={() => void voyelles()} arreter={quitter} />}
+      {phase === 'pause' && <CartePause raison={raison} reprendre={() => void chanter(mode)} arreter={quitter} />}
       {(phase === 'modele' || phase === 'chante') && (
         <section class="carte centre" data-test="exercice">
           <span class="sur-titre">{nomNote(base!)}</span>
-          <h2>{phase === 'modele' ? 'Écoute la note…' : voyelle < 0 ? 'À toi : commence par « i »' : 'Garde la même note'}</h2>
-          <div class="suite">{VOYELLES.map((v, i) => <span key={v} class={phase === 'chante' && i === Math.max(0, voyelle) ? 'actif' : ''}>{v}</span>)}</div>
+          <h2>{phase === 'modele' ? 'Écoute la note…' : voyelle < 0 ? (mode === 'voyelles' ? 'À toi : commence par « i »' : 'À toi : « a » tout doux') : 'Garde la même note'}</h2>
+          <div class="suite">{(mode === 'voyelles' ? VOYELLES : PALIERS).map((v, i) => <span key={v} class={phase === 'chante' && i === Math.max(0, voyelle) ? 'actif' : ''}>{v}</span>)}</div>
           <button class="bouton" onClick={quitter}>Arrêter</button>
         </section>
       )}
@@ -164,8 +195,9 @@ export function Placement() {
           <p>{conseil.constat}</p>
           <p>{conseil.consigne}</p>
           <div class="rangee">
-            {phase === 'resultat' && <button class="bouton principal" onClick={() => void voyelles()}>Recommencer</button>}
+            {phase === 'resultat' && <button class="bouton principal" onClick={() => void chanter(mode)}>Recommencer</button>}
             <button class="bouton" onClick={quitter}>Terminer</button>
+            {phase === 'resultat' && mode === 'crescendo' && <button class="bouton" onClick={signalerGene}>Ça tire ou ça gêne</button>}
           </div>
         </section>
       )}

@@ -46,7 +46,7 @@ export const PROGRAMME: Bloc[] = [
     objectifs: ['Explorer la résonance sur les voyelles', 'Stabiliser la hauteur sur la durée', 'Articuler sans crisper'],
     criteres: [
       pratique(8), justesse(2),
-      { texte: 'Les 3 exercices guidés de placement essayés', espace: 'placement', atteint: (s) => [...exercices(s, 'placement')].filter((e) => e !== 'Voyelles tenues').length >= 3 },
+      { texte: 'Les 3 exercices guidés de placement essayés', espace: 'placement', atteint: (s) => exercices(s.filter((x) => typeof x.mesures.autoEvaluation === 'string'), 'placement').size >= 3 },
       { texte: 'Voyelles tenues stables (±25 cents) sur tes 3 derniers essais', espace: 'placement', atteint: (s) => {
         const v = s.filter((x) => x.exercice === 'Voyelles tenues' && typeof x.mesures.stabiliteCents === 'number').slice(-3).map((x) => Number(x.mesures.stabiliteCents));
         return v.length === 3 && mediane(v) <= 25;
@@ -59,6 +59,7 @@ export const PROGRAMME: Bloc[] = [
     objectifs: ['Glisser en douceur vers les aigus', 'Élargir la zone confortable', 'Gagner en volume sans forcer'],
     criteres: [
       pratique(12), justesse(3), souffle(8),
+      { texte: '2 crescendos doux maîtrisés, sans pousser', espace: 'placement', atteint: (s) => s.filter((x) => x.exercice === 'Crescendo doux' && x.mesures.reussi === 1).length >= 2 },
       { texte: 'Zone confortable d’au moins une octave, sans effort', espace: 'etendue', atteint: (s) => s.some((x) => Number(x.mesures.aiguConf) - Number(x.mesures.graveConf) >= 12) },
     ],
   },
@@ -87,7 +88,9 @@ export interface EtatParcours {
 /** Rejoue les séances dans l'ordre : une étape acquise le reste, même après une mauvaise journée. */
 export function etatParcours(seances: Seance[], prises: Prise[]): EtatParcours {
   let etape = 0;
+  const jour = seances.map((s) => new Date(s.date).toDateString());
   for (let i = 1; i <= seances.length; i++) {
+    if (jour[i] === jour[i - 1]) continue; // un bilan par jour suffit, et reste rapide sur un long historique
     const passe = seances.slice(0, i);
     while (etape < PROGRAMME.length && PROGRAMME[etape]!.criteres.every((c) => c.atteint(passe, prises))) etape++;
   }

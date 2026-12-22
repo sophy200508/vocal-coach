@@ -10,7 +10,7 @@ export const ESPACES: Espace[] = [
   { id: 'echauffement', titre: 'Échauffement', groupe: 'entrainement', resume: 'Préparer ta voix en douceur, en quatre minutes.' },
   { id: 'justesse', titre: 'Justesse', groupe: 'entrainement', resume: 'Écouter une note, la chanter, voir si tu es dessus.' },
   { id: 'respiration', titre: 'Respiration', groupe: 'entrainement', resume: 'Un souffle plus régulier, puis plus long.' },
-  { id: 'placement', titre: 'Placement vocal', groupe: 'entrainement', resume: 'Résonance, voyelles et articulation.' },
+  { id: 'placement', titre: 'Placement vocal', groupe: 'entrainement', resume: 'Résonance, voyelles, articulation et volume.' },
   { id: 'etendue', titre: 'Notes graves et aiguës', groupe: 'entrainement', resume: 'Élargir ta zone confortable, sans forcer.' },
   { id: 'styles', titre: 'Entraînement par style', groupe: 'entrainement', resume: 'De courts motifs : ballade, pop, soul, jazz, rock.' },
   { id: 'chansons', titre: 'Mes chansons', groupe: 'studio', resume: 'Tes textes, tes notes de travail et tes prises.' },

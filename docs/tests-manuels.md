@@ -127,3 +127,15 @@ Résultat phase 8 (22/12/2026) : Sophy confirme que la phase 8 marche (pas de d�
 | 9.3 | Faire une série de justesse, revenir dans Progrès | Objectif « justesse », courbe et notes mis à jour |
 | 9.4 | Accueil → Ton parcours | Étape en cours et critères cohérents avec ce qui a été fait |
 | 9.5 | Réglages → Créer une sauvegarde → Enregistrer dans Fichiers | Un fichier est créé (jamais testé jusqu'ici) |
+
+Résultat phase 9 (22/12/2026) : Sophy confirme que la phase 9 marche (pas de détail par scénario).
+
+## Phase 10 — contrôle final avant la version 1.0
+
+| N° | Action | Résultat attendu |
+|---|---|---|
+| 10.1 | Placement → Crescendo doux, essai normal puis essai sans monter | « Crescendo maîtrisé », puis « Le volume change peu » (dépend du réglage micro d'iOS) |
+| 10.2 | Créer une sauvegarde dans Fichiers, changer le prénom, restaurer | L'ancien prénom et les séances reviennent, les enregistrements restent |
+| 10.3 | Mode avion, app fermée puis rouverte, une note en Justesse | Tout marche sans réseau |
+| 10.4 | Réglages iPhone → refuser le micro, ouvrir Justesse, puis réautoriser | Message d'aide clair, puis reprise normale |
+| 10.5 | Séance complète du jour depuis Coach | Aucune coupure, étapes marquées « Fait » |
