@@ -155,7 +155,7 @@ function Sauvegarde() {
   return (
     <section class="carte" data-test="sauvegarde">
       <h2>Sauvegarde</h2>
-      <p>Crée un fichier contenant ton profil et tes séances, à garder dans Fichiers ou iCloud. Les enregistrements audio n’existent pas encore dans cette version.</p>
+      <p>Crée un fichier contenant ton profil, tes séances et tes chansons, à garder dans Fichiers ou iCloud. Les enregistrements audio n’y sont pas : exporte-les un par un depuis Mes enregistrements.</p>
       <div class="rangee">
         <button class="bouton principal" onClick={sauvegarder}>Créer une sauvegarde</button>
         <button class="bouton" onClick={() => fichier.current?.click()}>Restaurer un fichier</button>
@@ -163,7 +163,7 @@ function Sauvegarde() {
       </div>
       {enAttente && (
         <div class="pile">
-          <p>Restaurer « {enAttente.nom} » remplacera toutes les données actuelles de cet appareil.</p>
+          <p>Restaurer « {enAttente.nom} » remplacera le profil, les séances et les chansons de cet appareil. Tes enregistrements audio ne changent pas.</p>
           <div class="rangee">
             <button class="bouton danger" onClick={restaurer}>Remplacer mes données</button>
             <button class="bouton" onClick={() => setEnAttente(null)}>Annuler</button>
@@ -193,7 +193,7 @@ function Effacement() {
   return (
     <section class="carte" data-test="effacement">
       <h2>Effacer mes données</h2>
-      <p>Supprime le profil et toutes les séances de cet appareil. Cette action est définitive.</p>
+      <p>Supprime de cet appareil le profil, les séances, les chansons et tous les enregistrements audio. Cette action est définitive.</p>
       {!confirme ? (
         <div class="rangee">
           <button class="bouton danger" onClick={() => { setConfirme(true); setMsg(null); }}>Tout effacer…</button>

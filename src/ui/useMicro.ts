@@ -34,6 +34,7 @@ export function useMicro(surTrames: (t: Trame[]) => void, surInterruption: (rais
     ouvrir: () => essayer(async (c) => (c.contexte?.state === 'running' ? undefined : c.demarrer())),
     reprendre: () => essayer((c) => c.reprendre()),
     arreter: () => void capture.current?.arreter(),
+    flux: () => capture.current?.fluxMicro ?? null,
     contexte: () => capture.current?.contexte ?? null,
   };
 }

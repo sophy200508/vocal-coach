@@ -1,5 +1,5 @@
-import { lireReglages, listerSeances, toutRemplacer } from './db';
-import type { Reglages, Sauvegarde, Seance } from './models';
+import { lireReglages, listerChansons, listerSeances, toutRemplacer } from './db';
+import type { Chanson, Reglages, Sauvegarde, Seance } from './models';
 
 export async function exporter(): Promise<Sauvegarde> {
   return {
@@ -8,6 +8,7 @@ export async function exporter(): Promise<Sauvegarde> {
     exporteLe: new Date().toISOString(),
     reglages: await lireReglages(),
     seances: await listerSeances(),
+    chansons: await listerChansons(),
   };
 }
 
@@ -37,6 +38,10 @@ function reglagesValides(v: unknown): v is Reglages {
   return e === undefined || (estObjet(e) && [e.graveObs, e.aiguObs, e.graveConf, e.aiguConf].every(Number.isFinite));
 }
 
+function chansonValide(v: unknown): v is Chanson {
+  return estObjet(v) && [v.id, v.creeLe, v.titre, v.paroles, v.notes].every((x) => typeof x === 'string');
+}
+
 /** Vérifie un texte de sauvegarde. Lève une erreur lisible si le fichier n'est pas utilisable. */
 export function analyser(texte: string): Sauvegarde {
   let brut: unknown;
@@ -57,12 +62,15 @@ export function analyser(texte: string): Sauvegarde {
   if (!Array.isArray(brut.seances) || !brut.seances.every(seanceValide)) {
     throw new Error('Sauvegarde abîmée : séances invalides.');
   }
+  if (brut.chansons !== undefined && !(Array.isArray(brut.chansons) && brut.chansons.every(chansonValide))) {
+    throw new Error('Sauvegarde abîmée : chansons invalides.');
+  }
   return brut as unknown as Sauvegarde;
 }
 
 /** Remplace les données locales par celles de la sauvegarde. Renvoie le nombre de séances restaurées. */
 export async function importer(texte: string): Promise<number> {
   const s = analyser(texte);
-  await toutRemplacer(s.reglages, s.seances);
+  await toutRemplacer(s.reglages, s.seances, s.chansons);
   return s.seances.length;
 }

@@ -1,35 +1,34 @@
 # ETAT — VOCAL COACH
 
-Mise à jour : 2026-12-22 · Dépôt : github.com/sophy200508/vocal-coach (main) · v0.5.0
+Mise à jour : 2026-12-22 · Dépôt : github.com/sophy200508/vocal-coach (main) · v0.6.0
 Site : https://sophy200508.github.io/vocal-coach/
 
 ## Avancement
-- PHASES 1 à 4 : VALIDÉES (2, 3 et 4 sur iPhone par Sophy).
-- PHASE 5 (respiration, étendue, échauffement) : développée, testée Chromium, À VALIDER SUR IPHONE.
-- PHASES 6 à 10 : non commencées.
+- PHASES 1 à 5 : VALIDÉES (2 à 5 sur iPhone par Sophy ; 4 et 5 confirmées globalement).
+- PHASE 6 (enregistrements, analyses, chansons) : développée, testée Chromium, À VALIDER SUR IPHONE.
+- PHASES 7 à 10 : non commencées.
 
-## Phase 5 — ce qui existe
-- Souffle : `src/audio/breath/souffle.ts` (bruit de la pièce, début/fin, régularité), `src/coach/souffle.ts`
-  (objectif = médiane des 5 derniers essais + 10 %, plafond 25 s). Respiration guidée sans micro.
-- Étendue : `src/audio/pitch/etendue.ts`, `src/coach/etendue.ts`. Glissade puis paliers d'un demi-ton,
-  3 au plus par séance. La zone ne grandit que si la note est mesurée ET ressentie « Facile ».
-- La justesse reste dans la zone confortable mesurée. Échauffement : 5 étapes minutées, sans micro.
-- Code partagé des écrans : `src/ui/useMicro.ts`, `src/ui/commun.tsx` (Justesse et Direct ne l'utilisent pas).
+## Phase 6 — ce qui existe
+- `src/audio/recorder/` : MediaRecorder (mp4 d'abord), import décodé à 24 kHz (10 min, 60 Mo au maximum).
+- `src/audio/pitch/analyse.ts` : courbe, étendue, notes tenues, écart à la gamme (diapason propre), variation.
+- `src/ui/Prises.tsx` (enregistrer, lire, lister), `Courbe.tsx`, écrans Enregistrements et Chansons.
+- IndexedDB version 2 : `prises`, `audios` (ArrayBuffer), `chansons`. Migration depuis v1 testée.
 
 ## Tests réellement effectués
-- Vitest 52/52. Chromium : 34/34 (général), 10/10 (justesse), 11/11 (phase 5).
-- Simulés seulement : refus du micro, coupures pendant les exercices.
-- iPhone : phase 3 (3 sons à moins de 1 cent, reprise après verrouillage), phase 4 (confirmée globalement).
-- Validé iPhone pour la phase 5 : RIEN.
+- Vitest 62/62. Chromium : 32/32 général, 10/10 justesse, 11/11 phase 5, 13/13 phase 6.
+- Simulés seulement : refus du micro, coupures. Validé iPhone pour la phase 6 : RIEN.
 
 ## Reste à tester sur iPhone (Sophy)
-- Scénarios 5.1 à 5.7 de docs/tests-manuels.md. Risque principal : iOS peut réduire le « sss » comme du bruit.
+- Scénarios 6.1 à 6.9 de docs/tests-manuels.md. Risques : lecture du mp4 de Safari, déplacement
+  dans le son, volume de lecture après usage du micro, formats importés.
 - Jamais testés sur iPhone : sauvegarde/restauration, effacement, vrai refus du micro.
 
 ## Décisions
-- Seuils du souffle (régulier ≤ 3 dB, faiblit ≤ -5 dB) : choix de départ, à ajuster avec de vrais essais.
-- Un essai avec le mauvais son n'est pas enregistré. Aucune mesure de capacité pulmonaire.
+- Une prise est sauvegardée dès l'arrêt, y compris après une coupure ou en quittant l'écran.
+- L'analyse d'une prise au micro utilise les mesures du direct ; seul l'import est décodé.
+- Écart à la gamme : plafonné par nature à ~25 cents ; ne dit pas si la mélodie est la bonne.
+- La sauvegarde JSON contient profil, séances et chansons, PAS l'audio (export prise par prise).
 - Pages est resté en mode « branche » : le déploiement attend la publication automatique et passe après.
 
 ## Prochaine étape exacte
-Retour iPhone de Sophy sur la phase 5, corrections, puis PHASE 6 (enregistrements et analyses).
+Retour iPhone de Sophy sur la phase 6, corrections, puis PHASE 7 (coach, synthèse vocale, placement, styles).

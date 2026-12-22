@@ -13,6 +13,8 @@ import { Justesse } from './ui/screens/Justesse';
 import { Respiration } from './ui/screens/Respiration';
 import { EtendueVocale } from './ui/screens/EtendueVocale';
 import { Echauffement } from './ui/screens/Echauffement';
+import { Enregistrements } from './ui/screens/Enregistrements';
+import { Chansons } from './ui/screens/Chansons';
 
 const ONGLETS = [
   { chemin: '/', nom: 'Accueil', icone: Icone.accueil },
@@ -25,7 +27,7 @@ const ONGLETS = [
 function ongletActif(chemin: string): string {
   if (chemin === '/direct') return '/entrainement';
   if (chemin.startsWith('/espace/')) {
-    const id = chemin.slice('/espace/'.length);
+    const id = chemin.split('/')[2];
     return id === 'chansons' || id === 'enregistrements' ? '/studio' : '/entrainement';
   }
   return chemin;
@@ -42,6 +44,8 @@ function Ecran({ chemin }: { chemin: string }) {
   if (chemin === '/espace/justesse') return <Justesse />;
   if (chemin === '/espace/respiration') return <Respiration />;
   if (chemin === '/espace/etendue') return <EtendueVocale />;
+  if (chemin.startsWith('/espace/enregistrements')) return <Enregistrements id={chemin.split('/')[3] ?? null} />;
+  if (chemin.startsWith('/espace/chansons')) return <Chansons id={chemin.split('/')[3] ?? null} />;
   if (chemin === '/espace/echauffement') return <Echauffement />;
   if (chemin.startsWith('/espace/')) return <FicheEspace id={chemin.slice('/espace/'.length)} />;
   return (

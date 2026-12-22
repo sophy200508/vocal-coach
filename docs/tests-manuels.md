@@ -71,3 +71,19 @@ Résultat phase 4 (22/12/2026) : Sophy confirme que l'exercice de justesse march
 | 5.5 | Notes graves et aiguës → glissade | Les notes détectées semblent réalistes |
 | 5.6 | Vers les aigus | Note modèle audible, « Facile » élargit la zone d'un demi-ton |
 | 5.7 | Échauffement | Les 5 étapes s'enchaînent, l'écran reste allumé |
+
+Résultat phase 5 (22/12/2026) : Sophy confirme que la phase 5 marche (pas de détail par scénario).
+
+## Phase 6 — enregistrements, analyses, chansons
+
+| N° | Action | Résultat attendu |
+|---|---|---|
+| 6.1 | Studio → Mes enregistrements → « Enregistrer ma voix », chanter 15 s, « Arrêter et garder » | La fiche de la prise s'ouvre avec sa courbe |
+| 6.2 | « Écouter », puis « Pause » | On entend sa voix, assez fort, par le haut-parleur |
+| 6.3 | Toucher le milieu de la courbe, puis « Écouter » | La lecture part de cet endroit |
+| 6.4 | Fermer complètement l'app, rouvrir la prise | La prise est là et se lit |
+| 6.5 | Verrouiller l'iPhone pendant un enregistrement | Ce qui précède est gardé |
+| 6.6 | Deux prises du même passage → « Comparer des prises » | Deux courbes superposées, écoute de chacune |
+| 6.7 | « Choisir un fichier audio » (dictaphone, m4a, mp3) | Le fichier est analysé et se lit |
+| 6.8 | « Exporter le son » → Enregistrer dans Fichiers | Le fichier se lit hors de l'app |
+| 6.9 | Mes chansons → ajouter, enregistrer une prise | Les paroles restent lisibles pendant l'enregistrement |

@@ -131,3 +131,16 @@ li.ko { color: var(--alerte); }
 .bouton.large { width: 100%; justify-content: space-between; }
 .bulle { width: 200px; height: 200px; display: grid; place-items: center; }
 .bulle span { width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle, rgba(233, 184, 114, 0.45), rgba(233, 184, 114, 0.12)); border: 1px solid var(--or); transition: transform 120ms linear; }
+.rouge { color: var(--alerte); }
+.ligne { align-items: center; }
+.titre-prise { font-size: 24px; overflow-wrap: anywhere; }
+button.carte, button.retour { font: inherit; color: inherit; text-align: left; width: 100%; cursor: pointer; }
+button.retour { background: none; border: 0; padding: 0; color: var(--texte-2); }
+.choix[aria-pressed='true'], .bouton[aria-pressed='true'] { border-color: var(--or); }
+.carte.lien .texte { min-width: 0; overflow-wrap: anywhere; }
+textarea, select { font: inherit; color: var(--texte); background: var(--fond); border: 1px solid var(--trait); border-radius: 12px; padding: 12px 14px; width: 100%; min-height: 48px; }
+.paroles { white-space: pre-wrap; overflow-wrap: anywhere; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { padding: 8px 6px; text-align: right; border-top: 1px solid var(--trait); font-variant-numeric: tabular-nums; }
+tbody th { text-align: left; font-weight: 400; color: var(--texte-2); }
+thead th { border-top: 0; font-weight: 600; }

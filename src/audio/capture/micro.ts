@@ -49,6 +49,11 @@ export class CaptureMicro {
     return this.ctx;
   }
 
+  /** Flux du micro en cours, pour l'enregistrer pendant l'analyse. */
+  get fluxMicro(): MediaStream | null {
+    return this.flux;
+  }
+
   private changer(e: EtatCapture, raison?: string): void {
     if (this.etat === e) return;
     this.etat = e;

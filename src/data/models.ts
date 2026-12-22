@@ -1,4 +1,5 @@
 // Modèles de données stockés localement (IndexedDB). Rien ne quitte l'appareil.
+import type { AnalysePrise } from '../audio/pitch/analyse';
 
 /** Étendue en notes MIDI. « Obs » = réellement détecté, « Conf » = mesuré et ressenti comme facile. */
 export interface Etendue {
@@ -28,10 +29,37 @@ export interface Seance {
   mesures: Record<string, number | string | null>;
 }
 
+/** Une prise enregistrée ou importée. L'audio est stocké à part, sous le même identifiant. */
+export interface Prise {
+  id: string;
+  date: string;
+  titre: string;
+  source: 'micro' | 'import';
+  dureeS: number;
+  chansonId: string | null;
+  analyse: AnalysePrise;
+}
+
+export interface AudioStocke {
+  type: string;
+  /** ArrayBuffer plutôt que Blob : plus fiable dans IndexedDB sur Safari. */
+  donnees: ArrayBuffer;
+}
+
+export interface Chanson {
+  id: string;
+  creeLe: string;
+  titre: string;
+  paroles: string;
+  notes: string;
+}
+
 export interface Sauvegarde {
   format: 'vocal-coach-sauvegarde';
   version: 1;
   exporteLe: string;
   reglages: Reglages | null;
   seances: Seance[];
+  /** Absent des sauvegardes créées avant la version 0.6. */
+  chansons?: Chanson[];
 }

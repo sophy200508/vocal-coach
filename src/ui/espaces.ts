@@ -83,7 +83,7 @@ export const ESPACES: Espace[] = [
     mesure: ['Courbe de hauteur de chaque prise'],
     limites: ['Aucun titre du commerce n’est fourni par l’application.'],
     phase: 6,
-    disponible: false,
+    disponible: true,
   },
   {
     id: 'enregistrements',
@@ -93,7 +93,7 @@ export const ESPACES: Espace[] = [
     mesure: ['Courbe de hauteur après enregistrement', 'Comparaison entre prises'],
     limites: ['Les enregistrements ne sont jamais envoyés sur Internet.'],
     phase: 6,
-    disponible: false,
+    disponible: true,
   },
 ];
 
