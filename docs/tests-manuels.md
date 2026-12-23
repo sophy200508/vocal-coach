@@ -141,3 +141,9 @@ Résultat phase 9 (22/12/2026) : Sophy confirme que la phase 9 marche (pas de d�
 | 10.5 | Séance complète du jour depuis Coach | Aucune coupure, étapes marquées « Fait » |
 
 Résultat phase 10 (confirmé le 23/12/2026 UTC) : Sophy confirme que les 5 scénarios 10.1 à 10.5 passent sur iPhone. Version 1.0.0.
+
+## Version 1.0.1 — parcours
+
+| N° | Action | Résultat attendu |
+|---|---|---|
+| 11.1 | Noter l'étape en cours à l'accueil, créer une sauvegarde, supprimer une prise, revenir à l'accueil | La sauvegarde se crée normalement, l'étape n'a pas reculé |

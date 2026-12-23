@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { analyserPrise, debutVoix } from '../../audio/pitch/analyse';
 import { analyserFichier } from '../../audio/recorder/importation';
 import { ajouterPrise, lireAudio, listerChansons, listerPrises, modifierPrise, supprimerPrise } from '../../data/db';
+import { lireParcours } from '../../data/parcours';
 import type { Chanson, Prise } from '../../data/models';
 import { nouvelId } from '../commun';
 import { COULEURS, Courbe } from '../Courbe';
@@ -108,6 +109,7 @@ function Fiche({ prise, chansons, surChange }: { prise: Prise; chansons: Chanson
   const [confirme, setConfirme] = useState(false);
   const [message, setMessage] = useState('');
   const modifier = async (p: Prise, texte: string) => {
+    if (p.chansonId !== prise.chansonId) await lireParcours(); // retient l'étape avant de changer la prise de chanson
     await modifierPrise(p);
     await surChange();
     setMessage(texte);
@@ -123,6 +125,7 @@ function Fiche({ prise, chansons, surChange }: { prise: Prise; chansons: Chanson
     }
   };
   const supprimer = async () => {
+    await lireParcours(); // retient l'étape que cette prise a pu valider
     await supprimerPrise(prise.id);
     location.hash = '#/espace/enregistrements';
   };

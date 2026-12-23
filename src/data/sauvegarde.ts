@@ -1,7 +1,9 @@
 import { lireReglages, listerChansons, listerSeances, toutRemplacer } from './db';
+import { lireParcours } from './parcours';
 import type { Chanson, Reglages, Sauvegarde, Seance } from './models';
 
 export async function exporter(): Promise<Sauvegarde> {
+  await lireParcours(); // les prises ne sont pas dans le fichier : l'étape qu'elles valident doit l'être
   return {
     format: 'vocal-coach-sauvegarde',
     version: 1,
@@ -33,6 +35,7 @@ function seanceValide(v: unknown): v is Seance {
 function reglagesValides(v: unknown): v is Reglages {
   if (!estObjet(v) || typeof v.prenom !== 'string' || typeof v.creeLe !== 'string') return false;
   if (v.voix !== undefined && typeof v.voix !== 'boolean') return false;
+  if (v.etapeAcquise !== undefined && !(Number.isInteger(v.etapeAcquise) && Number(v.etapeAcquise) >= 0)) return false;
   const j = v.justesse;
   if (j !== undefined && !(estObjet(j) && Number.isFinite(j.base) && Number.isFinite(j.niveau))) return false;
   const e = v.etendue;

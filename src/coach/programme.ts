@@ -85,9 +85,12 @@ export interface EtatParcours {
   criteres: { texte: string; espace: string; atteint: boolean }[];
 }
 
-/** Rejoue les séances dans l'ordre : une étape acquise le reste, même après une mauvaise journée. */
-export function etatParcours(seances: Seance[], prises: Prise[]): EtatParcours {
-  let etape = 0;
+/**
+ * Rejoue les séances dans l'ordre : une étape acquise le reste, même après une mauvaise journée.
+ * `acquise` = étape déjà retenue (les prises peuvent avoir été supprimées depuis).
+ */
+export function etatParcours(seances: Seance[], prises: Prise[], acquise = 0): EtatParcours {
+  let etape = Math.min(acquise, PROGRAMME.length);
   const jour = seances.map((s) => new Date(s.date).toDateString());
   for (let i = 1; i <= seances.length; i++) {
     if (jour[i] === jour[i - 1]) continue; // un bilan par jour suffit, et reste rapide sur un long historique
