@@ -161,3 +161,13 @@ Résultat 1.0.1 (23/12/2026 UTC) : Sophy confirme « OK », l'étape n'a pas bou
 | 12.5 | Studio → ouvrir une prise d'au moins cinq notes tenues | « Tonalité pour ta voix » donne un conseil cohérent avec la zone confortable |
 
 Résultat 1.1.0 (23/12/2026 UTC) : Sophy confirme « OK, tout marche » sur son iPhone (pas de détail par scénario).
+
+## Version 1.2.0 — vocalises
+
+| N° | Action | Résultat attendu |
+|---|---|---|
+| 13.1 | Exercices → Vocalises | Les airs proposés restent dans ta zone confortable (limites affichées) |
+| 13.2 | Trois notes, chanter le palier 1 en suivant les notes éclairées | Modèle audible, rythme suivable, résultat cohérent avec ce que tu as chanté |
+| 13.3 | Palier suivant, deux ou trois fois | Le modèle monte d'un demi-ton à chaque fois, sans coupure du micro |
+| 13.4 | Sur l'écran de résultat, verrouiller l'iPhone, revenir, toucher « Palier suivant » | Le modèle se joue et le micro t'entend |
+| 13.5 | Arrêter là, puis ouvrir Progrès | Bilan affiché, une seule ligne « Vocalises » dans l'historique |

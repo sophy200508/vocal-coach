@@ -19,6 +19,7 @@ import { Chansons } from './ui/screens/Chansons';
 import { Placement } from './ui/screens/Placement';
 import { Oreille } from './ui/screens/Oreille';
 import { Styles } from './ui/screens/Styles';
+import { Vocalises } from './ui/screens/Vocalises';
 import { Miroir } from './ui/screens/Miroir';
 
 const ONGLETS = [
@@ -55,6 +56,7 @@ function Ecran({ chemin }: { chemin: string }) {
   if (chemin === '/espace/placement') return <Placement />;
   if (chemin === '/espace/miroir') return <Miroir />;
   if (chemin === '/espace/oreille') return <Oreille />;
+  if (chemin === '/espace/vocalises') return <Vocalises />;
   if (chemin === '/espace/styles') return <Styles />;
   return (
     <div class="carte">
