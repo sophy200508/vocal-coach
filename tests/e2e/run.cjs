@@ -142,7 +142,7 @@ async function etape(nom, fn) {
   await etape('Aucun débordement horizontal (430 et 320 px)', async () => {
     for (const largeur of [430, 320]) {
       await page.setViewportSize({ width: largeur, height: 800 });
-      for (const h of ['#/', '#/coach', '#/entrainement', '#/espace/placement', '#/espace/oreille', '#/espace/justesse', '#/espace/respiration', '#/espace/etendue', '#/espace/echauffement', '#/espace/styles', '#/espace/miroir', '#/espace/enregistrements', '#/espace/chansons', '#/espace/chansons/nouvelle', '#/studio', '#/progression', '#/parametres']) {
+      for (const h of ['#/', '#/coach', '#/entrainement', '#/espace/placement', '#/espace/oreille', '#/espace/justesse', '#/espace/respiration', '#/espace/etendue', '#/espace/echauffement', '#/espace/styles', '#/espace/vocalises', '#/espace/miroir', '#/espace/enregistrements', '#/espace/chansons', '#/espace/chansons/nouvelle', '#/studio', '#/progression', '#/parametres']) {
         await page.goto(URL + h);
         await page.waitForTimeout(50);
         const d = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
