@@ -118,6 +118,50 @@ async function ouvrir(chemin, wav, refus = false) {
       await voir('historique', '6/6 points');
       assert.equal(parseInt((await lire()).replace('✓ ', ''), 10), avant + 1);
     });
+    await etape('Parcours terminé : supprimer ses prises ne le fait pas reculer', async () => {
+      const h = [];
+      const mettre = (j, espace, exercice, mesures) => h.push({ id: 'q' + h.length, date: quand(j, h.length), espace, exercice, dureeS: 30, mesures });
+      for (let j = 18; j > 0; j--) {
+        mettre(j, 'justesse', 'Niveau 3', { niveau: 3, notesTotal: 5, notesMesurees: 5, notesJustes: 5 });
+        mettre(j, 'respiration', 'SSS', { expirationS: 9, variationDb: 2 });
+      }
+      for (const e of ['Pop', 'Jazz', 'Rock']) {
+        mettre(2, 'placement', e, { autoEvaluation: 'ok' });
+        mettre(2, 'placement', 'Voyelles tenues', { stabiliteCents: 12 });
+        mettre(2, 'placement', 'Crescendo doux', { reussi: 1 });
+        mettre(2, 'styles', e, { notesTotal: 5, notesMesurees: 5, notesJustes: 5 });
+      }
+      mettre(2, 'etendue', 'Glissade', { graveConf: 50, aiguConf: 62 });
+      const complet = path.join(d, 'complet.json');
+      fs.writeFileSync(complet, JSON.stringify({ format: 'vocal-coach-sauvegarde', version: 1, exporteLe: '', reglages: { prenom: '', creeLe: '2026-12-01' }, seances: h, chansons: [{ id: 'c', creeLe: '2026-12-01', titre: 'Essai', paroles: '', notes: '' }] }));
+      await p.goto(URL + '#/parametres');
+      await p.setInputFiles('input[type=file]', complet);
+      await bouton('Remplacer mes données').click();
+      await p.locator('text=Sauvegarde restaurée').waitFor();
+      await p.goto(URL + '#/progression');
+      await voir('parcours', /Semaines 7–8 · en cours/);
+      // Deux prises ajoutées sans repasser par l'accueil, puis supprimées avec les vrais boutons.
+      await p.evaluate(() => new Promise((ok, ko) => {
+        const o = indexedDB.open('vocal-coach');
+        o.onerror = () => ko(o.error);
+        o.onsuccess = () => {
+          const tx = o.result.transaction(['prises', 'audios'], 'readwrite');
+          for (const id of ['p1', 'p2']) {
+            tx.objectStore('prises').put({ id, date: new Date().toISOString(), titre: id, source: 'micro', dureeS: 1, chansonId: 'c', analyse: { courbe: [57, 57], partVoisee: 1, grave: 57, aigu: 57, notesTenues: 0, ecartGammeCents: null, stabiliteCents: null } });
+            tx.objectStore('audios').put({ type: 'audio/mp4', donnees: new ArrayBuffer(8) }, id);
+          }
+          tx.oncomplete = () => { o.result.close(); ok(); };
+        };
+      }));
+      for (const id of ['p1', 'p2']) {
+        await p.goto(URL + '#/espace/enregistrements/' + id);
+        await bouton('Supprimer…').click();
+        await bouton('Confirmer la suppression').click();
+        await p.waitForURL(/#\/espace\/enregistrements$/);
+      }
+      await p.goto(URL + '#/progression');
+      await voir('parcours', 'Les quatre étapes sont acquises');
+    });
     await nav.close();
   };
 

@@ -16,6 +16,8 @@ export interface Reglages {
   /** Exercice de justesse : note confortable mesurée (MIDI) et niveau atteint. */
   justesse?: { base: number; niveau: number };
   etendue?: Etendue;
+  /** Nombre d'étapes du parcours acquises : ne redescend jamais, même si des prises sont supprimées. */
+  etapeAcquise?: number;
   /** Voix automatique du coach. Absent = activée. */
   voix?: boolean;
 }

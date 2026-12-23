@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { ecrireChanson, listerChansons, listerPrises, supprimerChanson } from '../../data/db';
+import { lireParcours } from '../../data/parcours';
 import type { Chanson, Prise } from '../../data/models';
 import { nouvelId } from '../commun';
 import { Icone } from '../icones';
@@ -80,6 +81,7 @@ function Fiche({ chanson, prises, surChange }: { chanson: Chanson; prises: Prise
   const [confirme, setConfirme] = useState(false);
   if (edition) return <Formulaire chanson={chanson} surFin={(c) => { setEdition(false); if (c) void surChange(); }} />;
   const supprimer = async () => {
+    await lireParcours(); // retient l'étape que ses prises ont pu valider
     await supprimerChanson(chanson.id);
     location.hash = '#/espace/chansons';
   };

@@ -2,9 +2,10 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import { nomNote } from '../../audio/pitch/notes';
 import { analyserParcours } from '../../coach/bilan';
 import { indicateurs, notesSuivies, objectifsSemaine, type Objectif } from '../../coach/progres';
-import { etatParcours } from '../../coach/programme';
-import { lireReglages, listerPrises, listerSeances } from '../../data/db';
-import type { Prise, Reglages, Seance } from '../../data/models';
+import type { EtatParcours } from '../../coach/programme';
+import { lireReglages, listerSeances } from '../../data/db';
+import { lireParcours } from '../../data/parcours';
+import type { Reglages, Seance } from '../../data/models';
 import { resumeSeance } from '../commun';
 import { espaceParId } from '../espaces';
 import { MiniCourbe } from '../MiniCourbe';
@@ -25,19 +26,19 @@ function LigneObjectif({ o }: { o: Objectif }) {
 }
 
 export function Progression() {
-  const [donnees, setDonnees] = useState<{ seances: Seance[]; reglages: Reglages; prises: Prise[] } | null>(null);
+  const [donnees, setDonnees] = useState<{ seances: Seance[]; reglages: Reglages; parcours: EtatParcours } | null>(null);
   const [tout, setTout] = useState(false);
-  useEffect(() => void Promise.all([listerSeances(), lireReglages(), listerPrises()]).then(([seances, reglages, prises]) => setDonnees({ seances, reglages, prises })), []);
+  useEffect(() => void Promise.all([listerSeances(), lireReglages(), lireParcours()]).then(([seances, reglages, parcours]) => setDonnees({ seances, reglages, parcours })), []);
   const calculs = useMemo(() => donnees && {
     objectifs: objectifsSemaine(donnees.seances, donnees.reglages),
     constats: analyserParcours(donnees.seances, donnees.reglages),
     mesures: indicateurs(donnees.seances).filter((i) => i.points.length > 0),
     notes: notesSuivies(donnees.seances),
-    parcours: etatParcours(donnees.seances, donnees.prises),
   }, [donnees]);
   if (!donnees || !calculs) return <p>Lecture des données…</p>;
 
-  const { objectifs, constats, mesures, notes, parcours } = calculs;
+  const { objectifs, constats, mesures, notes } = calculs;
+  const { parcours } = donnees;
   const { etendue } = donnees.reglages;
   const recentes = [...donnees.seances].reverse();
   const maitrisees = notes.filter((n) => n.maitrisee).length;

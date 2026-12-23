@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
-import { lireReglages, listerPrises, listerSeances } from '../../data/db';
-import { etatParcours, type EtatParcours } from '../../coach/programme';
+import { compterSeances, lireReglages } from '../../data/db';
+import { lireParcours } from '../../data/parcours';
+import type { EtatParcours } from '../../coach/programme';
 import { Parcours } from '../Parcours';
 
 function estInstallee(): boolean {
@@ -14,10 +15,8 @@ export function Accueil() {
 
   useEffect(() => {
     void lireReglages().then((r) => setPrenom(r.prenom));
-    void Promise.all([listerSeances(), listerPrises()]).then(([s, p]) => {
-      setNbSeances(s.length);
-      setParcours(etatParcours(s, p));
-    });
+    void compterSeances().then(setNbSeances);
+    void lireParcours().then(setParcours);
   }, []);
 
   return (
