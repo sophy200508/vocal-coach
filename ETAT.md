@@ -1,11 +1,10 @@
 # ETAT — VOCAL COACH
 
-Mise à jour : 2026-12-22 · Dépôt : github.com/sophy200508/vocal-coach (main) · v0.10.0 (candidate 1.0)
+Mise à jour : 2026-12-23 · Dépôt : github.com/sophy200508/vocal-coach (main) · v1.0.0
 Site : https://sophy200508.github.io/vocal-coach/
 
 ## Avancement
-- PHASES 1 à 9 : VALIDÉES (2 à 9 sur iPhone par Sophy ; 4 à 9 confirmées globalement).
-- PHASE 10 (contrôle final) : faite côté ordinateur, À VALIDER SUR IPHONE avant de passer en 1.0.
+- PHASES 1 à 10 : VALIDÉES (2 à 10 sur iPhone par Sophy ; 4 à 9 confirmées globalement).
 
 ## Phase 10 — ce qui a changé
 - `src/coach/puissance.ts` : crescendo doux (volume relatif + stabilité), critère de l'étape 3 du parcours.
@@ -15,10 +14,10 @@ Site : https://sophy200508.github.io/vocal-coach/
 ## Tests réellement effectués
 - Vitest 89/89. Chromium, tout réussi : 30 général, 10 justesse, 11/13/13/10/7 phases 5 à 9, 24 contrôle final.
 - npm audit : 0 alerte sur le code livré ; 9 modérées dans les outils de compilation seulement.
-- Validé iPhone pour la phase 10 : RIEN.
+- Validé iPhone : scénarios 10.1 à 10.5, dont sauvegarde/restauration, hors ligne et vrai refus du micro.
 
-## Reste à tester sur iPhone (Sophy)
-- Scénarios 10.1 à 10.5 de docs/tests-manuels.md, dont restauration et vrai refus du micro (jamais confirmés).
+## Reste à tester sur iPhone
+- Effacement total des données, vrai refus de la caméra, écouteurs filaires et Bluetooth.
 
 ## Décisions
 - Seuils du parcours (80 % de justesse, ±3 dB, une octave…) : choix pédagogiques à ajuster à l'usage.
@@ -30,4 +29,4 @@ Site : https://sophy200508.github.io/vocal-coach/
 - Pages est resté en mode « branche » : le déploiement attend la publication automatique et passe après.
 
 ## Prochaine étape exacte
-Retour iPhone de Sophy sur 10.1 à 10.5, corrections, puis version 1.0.0.
+Usage réel pendant deux semaines, puis ajuster les seuils du parcours d'après le retour de Sophy.

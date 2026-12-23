@@ -139,3 +139,5 @@ Résultat phase 9 (22/12/2026) : Sophy confirme que la phase 9 marche (pas de d�
 | 10.3 | Mode avion, app fermée puis rouverte, une note en Justesse | Tout marche sans réseau |
 | 10.4 | Réglages iPhone → refuser le micro, ouvrir Justesse, puis réautoriser | Message d'aide clair, puis reprise normale |
 | 10.5 | Séance complète du jour depuis Coach | Aucune coupure, étapes marquées « Fait » |
+
+Résultat phase 10 (confirmé le 23/12/2026 UTC) : Sophy confirme que les 5 scénarios 10.1 à 10.5 passent sur iPhone. Version 1.0.0.
