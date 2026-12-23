@@ -1,6 +1,6 @@
 # ETAT — VOCAL COACH
 
-Mise à jour : 2026-12-23 · Dépôt : github.com/sophy200508/vocal-coach (main) · v1.0.1 en ligne, v1.1.0 en attente de fusion
+Mise à jour : 2026-12-23 · Dépôt : github.com/sophy200508/vocal-coach (main) · v1.1.0 en ligne
 Site : https://sophy200508.github.io/vocal-coach/
 
 ## Avancement
@@ -17,10 +17,9 @@ Site : https://sophy200508.github.io/vocal-coach/
 ## Tests réellement effectués
 - Testé Chromium (1.1.0) : Vitest 104/104 ; 30 général, 10 justesse, 11/13/13/10/8 phases 5 à 9, 25 contrôle final, 11 enrichissement, tout réussi.
 - npm audit : 0 alerte sur le code livré ; 9 modérées dans les outils de compilation seulement.
-- Validé iPhone : 11.1 (v1.0.1, étape conservée après suppression d'une prise) ; 10.1 à 10.5, dont sauvegarde/restauration, hors ligne et vrai refus du micro.
+- Validé iPhone : 1.1.0 (« tout marche », confirmation globale de 12.1 à 12.5) ; 11.1 (v1.0.1, étape conservée après suppression d'une prise) ; 10.1 à 10.5, dont sauvegarde/restauration, hors ligne et vrai refus du micro.
 
 ## Reste à tester sur iPhone
-- Version 1.1.0 : scénarios 12.1 à 12.5 de `docs/tests-manuels.md`.
 - Effacement total des données, vrai refus de la caméra, écouteurs filaires et Bluetooth.
 
 ## Décisions
@@ -33,6 +32,5 @@ Site : https://sophy200508.github.io/vocal-coach/
 - Pages est resté en mode « branche » : le déploiement attend la publication automatique et passe après.
 
 ## Prochaine étape exacte
-Fusionner puis valider la 1.1.0 sur iPhone. En parallèle :
 Usage réel pendant deux semaines (à partir du 23/12/2026), puis ajuster les seuils du parcours d'après le retour de Sophy.
 Portée : étapes 1 et 2, peut-être 3 ; l'étape 4 demande 16 jours de pratique.

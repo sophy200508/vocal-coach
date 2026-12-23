@@ -160,4 +160,4 @@ Résultat 1.0.1 (23/12/2026 UTC) : Sophy confirme « OK », l'étape n'a pas bou
 | 12.4 | Juste après, faire une note en Justesse | Le micro fonctionne normalement |
 | 12.5 | Studio → ouvrir une prise d'au moins cinq notes tenues | « Tonalité pour ta voix » donne un conseil cohérent avec la zone confortable |
 
-Résultat 1.1.0 : à valider par Sophy.
+Résultat 1.1.0 (23/12/2026 UTC) : Sophy confirme « OK, tout marche » sur son iPhone (pas de détail par scénario).
