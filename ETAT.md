@@ -1,6 +1,6 @@
 # ETAT — VOCAL COACH
 
-Mise à jour : 2026-12-23 · Dépôt : github.com/sophy200508/vocal-coach (main) · v1.0.0 en ligne, v1.0.1 en attente de fusion
+Mise à jour : 2026-12-23 · Dépôt : github.com/sophy200508/vocal-coach (main) · v1.0.1
 Site : https://sophy200508.github.io/vocal-coach/
 
 ## Avancement
@@ -17,10 +17,10 @@ Site : https://sophy200508.github.io/vocal-coach/
 ## Tests réellement effectués
 - Vitest 94/94. Chromium, tout réussi : 30 général, 10 justesse, 11/13/13/10/8 phases 5 à 9, 24 contrôle final.
 - npm audit : 0 alerte sur le code livré ; 9 modérées dans les outils de compilation seulement.
-- Validé iPhone : scénarios 10.1 à 10.5, dont sauvegarde/restauration, hors ligne et vrai refus du micro.
+- Validé iPhone : 11.1 (v1.0.1, étape conservée après suppression d'une prise) ; 10.1 à 10.5, dont sauvegarde/restauration, hors ligne et vrai refus du micro.
 
 ## Reste à tester sur iPhone
-- Effacement total des données, vrai refus de la caméra, scénario 11.1 (v1.0.1), écouteurs filaires et Bluetooth.
+- Effacement total des données, vrai refus de la caméra, écouteurs filaires et Bluetooth.
 
 ## Décisions
 - Seuils du parcours (80 % de justesse, ±3 dB, une octave…) : choix pédagogiques à ajuster à l'usage.
@@ -32,4 +32,5 @@ Site : https://sophy200508.github.io/vocal-coach/
 - Pages est resté en mode « branche » : le déploiement attend la publication automatique et passe après.
 
 ## Prochaine étape exacte
-Usage réel pendant deux semaines, puis ajuster les seuils du parcours d'après le retour de Sophy.
+Usage réel pendant deux semaines (à partir du 23/12/2026), puis ajuster les seuils du parcours d'après le retour de Sophy.
+Portée : étapes 1 et 2, peut-être 3 ; l'étape 4 demande 16 jours de pratique.

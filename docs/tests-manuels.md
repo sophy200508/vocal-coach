@@ -147,3 +147,5 @@ Résultat phase 10 (confirmé le 23/12/2026 UTC) : Sophy confirme que les 5 scé
 | N° | Action | Résultat attendu |
 |---|---|---|
 | 11.1 | Noter l'étape en cours à l'accueil, créer une sauvegarde, supprimer une prise, revenir à l'accueil | La sauvegarde se crée normalement, l'étape n'a pas reculé |
+
+Résultat 1.0.1 (23/12/2026 UTC) : Sophy confirme « OK », l'étape n'a pas bougé sur son iPhone.
