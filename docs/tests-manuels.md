@@ -149,3 +149,15 @@ Résultat phase 10 (confirmé le 23/12/2026 UTC) : Sophy confirme que les 5 scé
 | 11.1 | Noter l'étape en cours à l'accueil, créer une sauvegarde, supprimer une prise, revenir à l'accueil | La sauvegarde se crée normalement, l'étape n'a pas reculé |
 
 Résultat 1.0.1 (23/12/2026 UTC) : Sophy confirme « OK », l'étape n'a pas bougé sur son iPhone.
+
+## Version 1.1.0 — oreille et tonalité
+
+| N° | Action | Résultat attendu |
+|---|---|---|
+| 12.1 | iPhone en mode silencieux, volume monté : Exercices → Oreille → Commencer | Les deux notes s'entendent (sinon, réessayer sans le mode silencieux et le noter) |
+| 12.2 | Finir une série de 10, rouvrir Oreille | Le résultat est dans Progrès, le niveau est conservé |
+| 12.3 | Pendant une question, verrouiller l'iPhone puis revenir, toucher « Écouter » | Le son repart |
+| 12.4 | Juste après, faire une note en Justesse | Le micro fonctionne normalement |
+| 12.5 | Studio → ouvrir une prise d'au moins cinq notes tenues | « Tonalité pour ta voix » donne un conseil cohérent avec la zone confortable |
+
+Résultat 1.1.0 : à valider par Sophy.

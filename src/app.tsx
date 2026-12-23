@@ -17,6 +17,7 @@ import { Echauffement } from './ui/screens/Echauffement';
 import { Enregistrements } from './ui/screens/Enregistrements';
 import { Chansons } from './ui/screens/Chansons';
 import { Placement } from './ui/screens/Placement';
+import { Oreille } from './ui/screens/Oreille';
 import { Styles } from './ui/screens/Styles';
 import { Miroir } from './ui/screens/Miroir';
 
@@ -53,6 +54,7 @@ function Ecran({ chemin }: { chemin: string }) {
   if (chemin === '/espace/echauffement') return <Echauffement />;
   if (chemin === '/espace/placement') return <Placement />;
   if (chemin === '/espace/miroir') return <Miroir />;
+  if (chemin === '/espace/oreille') return <Oreille />;
   if (chemin === '/espace/styles') return <Styles />;
   return (
     <div class="carte">

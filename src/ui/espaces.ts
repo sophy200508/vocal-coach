@@ -8,6 +8,7 @@ export interface Espace {
 export const ESPACES: Espace[] = [
   { id: 'miroir', titre: 'Miroir et posture', groupe: 'entrainement', resume: 'Six points à vérifier, avec ou sans caméra.' },
   { id: 'echauffement', titre: 'Échauffement', groupe: 'entrainement', resume: 'Préparer ta voix en douceur, en quatre minutes.' },
+  { id: 'oreille', titre: 'Oreille', groupe: 'entrainement', resume: 'Reconnaître la note la plus haute, sans chanter.' },
   { id: 'justesse', titre: 'Justesse', groupe: 'entrainement', resume: 'Écouter une note, la chanter, voir si tu es dessus.' },
   { id: 'respiration', titre: 'Respiration', groupe: 'entrainement', resume: 'Un souffle plus régulier, puis plus long.' },
   { id: 'placement', titre: 'Placement vocal', groupe: 'entrainement', resume: 'Résonance, voyelles, articulation et volume.' },

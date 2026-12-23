@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { analyserPrise, debutVoix } from '../../audio/pitch/analyse';
 import { analyserFichier } from '../../audio/recorder/importation';
-import { ajouterPrise, lireAudio, listerChansons, listerPrises, modifierPrise, supprimerPrise } from '../../data/db';
+import { ajouterPrise, lireAudio, lireReglages, listerChansons, listerPrises, modifierPrise, supprimerPrise } from '../../data/db';
 import { lireParcours } from '../../data/parcours';
-import type { Chanson, Prise } from '../../data/models';
+import type { Chanson, Etendue, Prise } from '../../data/models';
+import { nomNote } from '../../audio/pitch/notes';
+import { tonalite } from '../../coach/tonalite';
 import { nouvelId } from '../commun';
 import { COULEURS, Courbe } from '../Courbe';
 import { Icone } from '../icones';
@@ -104,6 +106,40 @@ function Liste({ prises, surChange }: { prises: Prise[]; surChange: () => Promis
   );
 }
 
+const demiTons = (n: number) => `${n} demi-ton${n > 1 ? 's' : ''}`;
+
+/** Le passage chanté tient-il dans la zone confortable, et sinon de combien changer la tonalité ? */
+function CarteTonalite({ prise }: { prise: Prise }) {
+  const [zone, setZone] = useState<Etendue | null | undefined>(undefined);
+  useEffect(() => void lireReglages().then((r) => setZone(r.etendue ?? null)), []);
+  if (zone === undefined) return null;
+  const t = tonalite(prise.analyse, zone ?? undefined);
+  return (
+    <section class="carte" data-test="tonalite">
+      <h2>Tonalité pour ta voix</h2>
+      {t.cas === 'insuffisant' && <p>Pas assez de notes tenues dans cette prise pour te conseiller une tonalité.</p>}
+      {t.cas === 'sans-zone' && (
+        <>
+          <p>Il me faut d’abord ta zone confortable, pour la comparer à cette prise.</p>
+          <div class="rangee"><a class="bouton" href="#/espace/etendue">Mesurer ma zone</a></div>
+        </>
+      )}
+      {'grave' in t && zone && (
+        <>
+          <p>Prise : {nomNote(t.grave)} → {nomNote(t.aigu)}. Ta zone confortable : {nomNote(zone.graveConf)} → {nomNote(zone.aiguConf)}.</p>
+          <p class="consigne">
+            {t.cas === 'dedans' && 'Garde cette tonalité : tout tient dans ta zone confortable.'}
+            {t.cas === 'decaler' && `Essaie ${demiTons(Math.abs(t.demiTons))} plus ${t.demiTons < 0 ? 'bas' : 'haut'} : tout tiendrait dans ta zone confortable.`}
+            {t.cas === 'trop-large' && `Changer la tonalité ne suffit pas : ce passage couvre ${demiTons(t.aigu - t.grave)}, ta zone ${demiTons(zone.aiguConf - zone.graveConf)}. Simplifie les notes extrêmes, sans les forcer.`}
+          </p>
+          {t.cas === 'decaler' && <p class="discret">Règle ton accompagnement ou ton karaoké de {t.demiTons > 0 ? '+' : '−'}{Math.abs(t.demiTons)} par rapport à la tonalité de cette prise.</p>}
+          <p class="discret">Valable pour les notes de cette prise seulement. Enregistre le passage le plus grave et le plus aigu de la chanson. Avec de la musique derrière la voix, ce conseil n’est pas fiable.</p>
+        </>
+      )}
+    </section>
+  );
+}
+
 function Fiche({ prise, chansons, surChange }: { prise: Prise; chansons: Chanson[]; surChange: () => Promise<void> }) {
   const [titre, setTitre] = useState(prise.titre);
   const [confirme, setConfirme] = useState(false);
@@ -139,6 +175,7 @@ function Fiche({ prise, chansons, surChange }: { prise: Prise; chansons: Chanson
         <table><tbody>{mesures(prise.analyse).map(([n, v]) => <tr key={n}><th>{n}</th><td>{v}</td></tr>)}</tbody></table>
         <p class="discret">« Écart à la gamme » mesure si tes notes tenues sont bien espacées entre elles : proche de 0, c’est précis ; vers 25, aucune gamme nette ne se dégage. L’application ne connaît pas ta mélodie : elle ne peut pas dire si c’étaient les bonnes notes, ni juger ton interprétation.</p>
       </section>
+      <CarteTonalite prise={prise} />
       <form class="carte" onSubmit={(e) => { e.preventDefault(); const t = titre.trim(); if (t) void modifier({ ...prise, titre: t }, 'Titre enregistré.'); }}>
         <label>Titre<input type="text" name="titre" maxLength={80} value={titre} onInput={(e) => setTitre(e.currentTarget.value)} /></label>
         {chansons.length > 0 && (
