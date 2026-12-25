@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { ECHAUFFEMENT } from '../../coach/echauffement';
+import { echauffementDuJour } from '../../coach/echauffement';
 import { parler, taire } from '../../coach/voix';
 import { ajouterSeance } from '../../data/db';
 import { Entete, nouvelId } from '../commun';
 import { useEcranAllume } from '../useMicro';
 
-const TOTAL_MIN = Math.round(ECHAUFFEMENT.reduce((a, e) => a + e.dureeS, 0) / 60);
-
 export function Echauffement() {
+  const [etapes] = useState(() => echauffementDuJour());
+  const totalMin = Math.round(etapes.reduce((a, e) => a + e.dureeS, 0) / 60);
   const [index, setIndex] = useState<number | null>(null);
   const [reste, setReste] = useState(0);
   const [enPause, setEnPause] = useState(false);
@@ -17,21 +17,21 @@ export function Echauffement() {
   const pratiqueMs = useRef(0);
   const completes = useRef(0);
 
-  const etape = index === null ? null : ECHAUFFEMENT[index]!;
+  const etape = index === null ? null : etapes[index]!;
   const enCours = etape !== null && !enPause;
   useEcranAllume(enCours);
 
   const aller = (i: number) => {
-    if (i >= ECHAUFFEMENT.length) {
+    if (i >= etapes.length) {
       parler('Échauffement terminé. Comment est ta voix ?');
       setIndex(null);
       return setFini(true);
     }
-    resteMs.current = ECHAUFFEMENT[i]!.dureeS * 1000;
-    setReste(ECHAUFFEMENT[i]!.dureeS);
+    resteMs.current = etapes[i]!.dureeS * 1000;
+    setReste(etapes[i]!.dureeS);
     setEnPause(false);
     setIndex(i);
-    parler(`${ECHAUFFEMENT[i]!.titre}. ${ECHAUFFEMENT[i]!.consigne}`);
+    parler(`${etapes[i]!.titre}. ${etapes[i]!.consigne}`);
   };
 
   useEffect(() => {
@@ -67,7 +67,7 @@ export function Echauffement() {
     try {
       await ajouterSeance({
         id: nouvelId(), date: new Date().toISOString(), espace: 'echauffement', exercice: 'Échauffement',
-        dureeS: Math.round(pratiqueMs.current / 1000), mesures: { etapesCompletes: completes.current, etapesTotal: ECHAUFFEMENT.length, ressenti },
+        dureeS: Math.round(pratiqueMs.current / 1000), mesures: { etapesCompletes: completes.current, etapesTotal: etapes.length, ressenti },
       });
     } catch {
       setMessage('L’échauffement n’a pas pu être enregistré sur l’appareil.');
@@ -76,18 +76,18 @@ export function Echauffement() {
 
   return (
     <>
-      <Entete titre="Échauffement" intro={etape || fini ? undefined : `${ECHAUFFEMENT.length} étapes douces, environ ${TOTAL_MIN} minutes.`} />
+      <Entete titre="Échauffement" intro={etape || fini ? undefined : `${etapes.length} étapes douces, environ ${totalMin} minutes. Il change chaque jour.`} />
       {message && <p class="message" role="status" data-test="message">{message}</p>}
       {!etape && !fini && (
         <section class="carte">
-          <ul>{ECHAUFFEMENT.map((e) => <li key={e.titre}>{e.titre} · {e.dureeS} s</li>)}</ul>
+          <ul>{etapes.map((e) => <li key={e.titre}>{e.titre} · {e.dureeS} s</li>)}</ul>
           <p>Le micro n’est pas utilisé ici. Rien ne doit tirer ni faire mal.</p>
           <div class="rangee"><button class="bouton principal" onClick={commencer}>Commencer</button></div>
         </section>
       )}
       {etape && (
         <section class="carte centre" data-test="etape">
-          <span class="sur-titre">Étape {index! + 1} sur {ECHAUFFEMENT.length}</span>
+          <span class="sur-titre">Étape {index! + 1} sur {etapes.length}</span>
           <h2>{etape.titre}</h2>
           <span class="chiffre" data-test="reste">{reste} s</span>
           <div class="barre"><span style={`width:${100 - (reste / etape.dureeS) * 100}%`} /></div>

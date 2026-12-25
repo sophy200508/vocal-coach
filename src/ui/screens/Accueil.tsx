@@ -28,6 +28,7 @@ export function Accueil() {
       </section>
 
       <a class="bouton principal" href="#/coach">Voir ma séance du jour</a>
+      <a class="bouton" href="#/espace/chanter">Chanter une chanson</a>
 
       <section class="carte" data-test="etat-seances">
         <h3>Tes séances</h3>

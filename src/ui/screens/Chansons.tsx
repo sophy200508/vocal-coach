@@ -3,6 +3,7 @@ import { ecrireChanson, listerChansons, listerPrises, supprimerChanson } from '.
 import { lireParcours } from '../../data/parcours';
 import type { Chanson, Prise } from '../../data/models';
 import { nouvelId } from '../commun';
+import { ImportMelodie } from '../ImportMelodie';
 import { Icone } from '../icones';
 import { Enregistrer, ListePrises } from '../Prises';
 
@@ -53,7 +54,7 @@ function Formulaire({ chanson, surFin }: { chanson: Chanson | null; surFin: (c: 
   const enregistrer = async (e: Event) => {
     e.preventDefault();
     if (!titre.trim()) return setErreur('Donne un titre à ta chanson.');
-    const c: Chanson = { id: chanson?.id ?? nouvelId(), creeLe: chanson?.creeLe ?? new Date().toISOString(), titre: titre.trim(), paroles, notes };
+    const c: Chanson = { ...chanson, id: chanson?.id ?? nouvelId(), creeLe: chanson?.creeLe ?? new Date().toISOString(), titre: titre.trim(), paroles, notes };
     try {
       await ecrireChanson(c);
       surFin(c);
@@ -92,6 +93,7 @@ function Fiche({ chanson, prises, surChange }: { chanson: Chanson; prises: Prise
       <Enregistrer titre={chanson.titre} chansonId={chanson.id} surFin={() => void surChange()} />
       {chanson.paroles && <section class="carte"><h2>Paroles</h2><p class="paroles" data-test="paroles">{chanson.paroles}</p></section>}
       {chanson.notes && <section class="carte"><h2>Notes de travail</h2><p class="paroles">{chanson.notes}</p></section>}
+      <ImportMelodie chanson={chanson} surChange={surChange} />
       <h2>Prises</h2>
       {prises.length === 0 ? <p class="intro">Aucune prise pour cette chanson.</p> : <ListePrises prises={prises} />}
       <section class="carte">

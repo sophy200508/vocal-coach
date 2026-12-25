@@ -176,3 +176,14 @@ thead th { border-top: 0; font-weight: 600; }
 .notes span { display: flex; flex-direction: column; align-items: center; min-width: 62px; padding: 8px; border: 1px solid var(--trait); border-radius: 12px; font-size: 13px; color: var(--texte-2); }
 .notes strong { color: var(--texte); font-size: 16px; }
 .notes .ok { border-color: var(--juste); }
+
+/* Chanter une chanson */
+.defilement { position: relative; display: flex; flex-direction: column; gap: 10px; }
+.defilement .decompte { position: absolute; top: 78px; right: 24px; font-size: 52px; color: var(--or); pointer-events: none; }
+.carte .karaoke { font-size: 24px; line-height: 1.35; font-weight: 600; color: var(--texte); text-align: center; min-height: 1.35em; }
+.karaoke .passe { color: var(--or-fonce); }
+.karaoke .actif { color: var(--or); }
+.carte .karaoke.suivante { font-size: 17px; font-weight: 400; color: var(--texte-2); }
+.bouton.phrase { text-align: left; font-weight: 400; padding-top: 10px; padding-bottom: 10px; }
+.etoiles { color: var(--or); font-size: 22px; letter-spacing: 2px; }
+audio[controls] { width: 100%; }
