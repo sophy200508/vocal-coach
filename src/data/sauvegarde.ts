@@ -1,3 +1,4 @@
+import { partitionValide } from '../audio/partition';
 import { lireReglages, listerChansons, listerSeances, toutRemplacer } from './db';
 import { lireParcours } from './parcours';
 import type { Chanson, Reglages, Sauvegarde, Seance } from './models';
@@ -36,6 +37,7 @@ function reglagesValides(v: unknown): v is Reglages {
   if (!estObjet(v) || typeof v.prenom !== 'string' || typeof v.creeLe !== 'string') return false;
   if (v.voix !== undefined && typeof v.voix !== 'boolean') return false;
   if (v.etapeAcquise !== undefined && !(Number.isInteger(v.etapeAcquise) && Number(v.etapeAcquise) >= 0)) return false;
+  if (v.listes !== undefined && !(Array.isArray(v.listes) && v.listes.every((l) => estObjet(l) && typeof l.nom === 'string' && Array.isArray(l.chansons) && l.chansons.every((c) => typeof c === 'string')))) return false;
   const j = v.justesse;
   if (j !== undefined && !(estObjet(j) && Number.isFinite(j.base) && Number.isFinite(j.niveau))) return false;
   const e = v.etendue;
@@ -43,7 +45,7 @@ function reglagesValides(v: unknown): v is Reglages {
 }
 
 function chansonValide(v: unknown): v is Chanson {
-  return estObjet(v) && [v.id, v.creeLe, v.titre, v.paroles, v.notes].every((x) => typeof x === 'string');
+  return estObjet(v) && [v.id, v.creeLe, v.titre, v.paroles, v.notes].every((x) => typeof x === 'string') && (v.partition === undefined || partitionValide(v.partition));
 }
 
 /** Vérifie un texte de sauvegarde. Lève une erreur lisible si le fichier n'est pas utilisable. */

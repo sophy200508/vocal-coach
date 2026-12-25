@@ -3,7 +3,7 @@ import { Icone } from '../icones';
 
 const TEXTES = {
   entrainement: { sur: 'Exercices', titre: 'S’entraîner', intro: 'Tes espaces de travail, de la posture aux styles musicaux.' },
-  studio: { sur: 'Studio', titre: 'Chansons et enregistrements', intro: 'Tes prises et tes propres chansons, conservées sur ton iPhone.' },
+  studio: { sur: 'Studio', titre: 'Chansons et enregistrements', intro: 'Chanter, t’enregistrer et préparer tes propres chansons.' },
 } as const;
 
 export function Groupe({ groupe }: { groupe: 'entrainement' | 'studio' }) {

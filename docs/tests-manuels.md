@@ -171,3 +171,16 @@ Résultat 1.1.0 (23/12/2026 UTC) : Sophy confirme « OK, tout marche » sur son 
 | 13.3 | Palier suivant, deux ou trois fois | Le modèle monte d'un demi-ton à chaque fois, sans coupure du micro |
 | 13.4 | Sur l'écran de résultat, verrouiller l'iPhone, revenir, toucher « Palier suivant » | Le modèle se joue et le micro t'entend |
 | 13.5 | Arrêter là, puis ouvrir Progrès | Bilan affiché, une seule ligne « Vocalises » dans l'historique |
+
+## Version 1.3.0 — chanter une chanson
+
+| N° | Action | Résultat attendu |
+|---|---|---|
+| 14.1 | Studio → Chanter une chanson → Au clair de la lune → Écouter d'abord | Musique audible, notes et paroles synchronisées |
+| 14.2 | Chanter, sans écouteurs | Première note, décompte, défilement fluide, résultat cohérent |
+| 14.3 | Te réécouter, puis Garder cette prise | Lecture correcte, prise dans Mes enregistrements |
+| 14.4 | Toucher une phrase | Modèle, puis chant de la phrase seule |
+| 14.5 | « Oui, dans mes écouteurs » SANS écouteurs, volume moyen | Message « Le micro entend la musique » |
+| 14.6 | Même réglage avec écouteurs filaires, puis Bluetooth | Musique dans les écouteurs, voix notée correctement |
+| 14.7 | Verrouiller l'iPhone pendant le chant, revenir, Reprendre | Pause claire, puis reprise |
+| 14.8 | Mes chansons → une chanson → Choisir un fichier (.mid ou .kar) | Mélodie importée, chantable |

@@ -46,6 +46,7 @@ export function CartePause({ raison, reprendre, arreter }: { raison: string; rep
 /** Résumé d'une séance à partir des mesures réellement enregistrées. */
 export function resumeSeance(s: Seance): string {
   const m = s.mesures;
+  if (s.espace === 'chanter') return typeof m.score === 'number' ? `${m.score} % de notes justes` : 'gêne signalée';
   if (typeof m.paliersReussis === 'number') return `${m.paliersReussis}/${m.paliersMesures} paliers réussis${m.ressenti === 'gene' ? ', gêne signalée' : ''}`;
   if (s.espace === 'vocalises') return 'gêne signalée';
   if (typeof m.notesJustes === 'number') return `${m.notesJustes}/${m.notesMesurees} notes justes`;

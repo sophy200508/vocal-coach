@@ -131,21 +131,21 @@ async function ouvrir(chemin, wav) {
     await p.clock.install();
     await etape('Échauffement : pause, passer, déroulé complet, enregistrement', async () => {
       await bouton('Commencer').click();
-      await voir('etape', 'Relâcher');
+      await voir('etape', 'Étape 1 sur 5');
       await bouton('Pause').click();
       const r = await p.locator('[data-test=reste]').innerText();
       await p.clock.runFor(5000);
       assert.equal(await p.locator('[data-test=reste]').innerText(), r);
       await bouton('Continuer').click();
       await bouton('Passer').click();
-      await voir('etape', 'Souffler');
+      await voir('etape', 'Étape 2 sur 5');
       await photo('echauffement');
       await p.clock.runFor(41000);
-      await voir('etape', 'Lèvres');
+      await voir('etape', 'Étape 3 sur 5');
       await p.clock.runFor(46000);
-      await voir('etape', 'Bouche fermée');
+      await voir('etape', 'Étape 4 sur 5');
       await p.clock.runFor(46000);
-      await voir('etape', 'Petites glissades');
+      await voir('etape', 'Étape 5 sur 5');
       await p.clock.runFor(61000);
       await bouton('Détendue').click();
       await voir('message', 'Bien');

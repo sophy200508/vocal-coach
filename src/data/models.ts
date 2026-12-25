@@ -1,4 +1,5 @@
 // Modèles de données stockés localement (IndexedDB). Rien ne quitte l'appareil.
+import type { Partition } from '../audio/partition';
 import type { AnalysePrise } from '../audio/pitch/analyse';
 
 /** Étendue en notes MIDI. « Obs » = réellement détecté, « Conf » = mesuré et ressenti comme facile. */
@@ -18,6 +19,8 @@ export interface Reglages {
   etendue?: Etendue;
   /** Nombre d'étapes du parcours acquises : ne redescend jamais, même si des prises sont supprimées. */
   etapeAcquise?: number;
+  /** Listes de chansons à chanter, créées par l'utilisatrice. */
+  listes?: { nom: string; chansons: string[] }[];
   /** Voix automatique du coach. Absent = activée. */
   voix?: boolean;
 }
@@ -56,6 +59,8 @@ export interface Chanson {
   titre: string;
   paroles: string;
   notes: string;
+  /** Mélodie importée d'un fichier MIDI ou KAR, pour chanter avec le défilement. */
+  partition?: Partition;
 }
 
 export interface Sauvegarde {

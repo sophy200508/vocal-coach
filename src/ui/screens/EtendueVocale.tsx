@@ -7,6 +7,7 @@ import type { Trame } from '../../audio/pitch/types';
 import { jouerModele } from '../../audio/synth/ton';
 import { apresGlissando, apresPalier, palier, PALIERS_MAX, type Ressenti, type Sens } from '../../coach/etendue';
 import { conseiller } from '../../coach/justesse';
+import { typeVoix } from '../../coach/typeVoix';
 import { parler, taire } from '../../coach/voix';
 import { ajouterSeance, ecrireReglages, lireReglages } from '../../data/db';
 import type { Etendue } from '../../data/models';
@@ -17,6 +18,14 @@ type Phase = 'accueil' | 'demarrage' | 'glissando' | 'modele' | 'chante' | 'ress
 
 const TOLERANCE = 50;
 const DUREE_GLISSANDO_S = 8;
+
+function TypeVoix({ e }: { e: Etendue }) {
+  const t = typeVoix(e);
+  return (
+    <p data-test="type-voix">{t ? `Tes notes ressemblent le plus à celles d’une voix de ${t.join(' ou de ')}. C’est une indication : le timbre compte aussi, et ton étendue va changer avec l’entraînement.`
+      : 'Il faut au moins une octave détectée pour comparer ta voix aux types habituels (basse, ténor, alto, soprano).'}</p>
+  );
+}
 
 export function EtendueVocale() {
   const [phase, setPhase] = useState<Phase>('accueil');
@@ -196,6 +205,7 @@ export function EtendueVocale() {
                 <p>Notes extrêmes détectées : {nomNote(zone.graveObs)} → {nomNote(zone.aiguObs)}</p>
               </>
             ) : <p>Pas encore mesurée. Commence par une glissade.</p>}
+            {zone && <TypeVoix e={zone} />}
             <p class="discret">Échauffe-toi avant. Au moindre inconfort, arrête : l’application ne peut pas sentir une tension à ta place.</p>
           </section>
           <section class="carte">

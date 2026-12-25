@@ -8,7 +8,7 @@ const path = require('path');
 const assert = require('assert/strict');
 
 const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
-const ROUTES = ['/', '/coach', '/entrainement', '/studio', '/progression', '/parametres', '/direct', ...['miroir', 'echauffement', 'oreille', 'justesse', 'respiration', 'placement', 'etendue', 'styles', 'vocalises', 'chansons', 'chansons/nouvelle', 'chansons/c1', 'enregistrements'].map((x) => '/espace/' + x)];
+const ROUTES = ['/', '/coach', '/entrainement', '/studio', '/progression', '/parametres', '/direct', ...['miroir', 'echauffement', 'oreille', 'justesse', 'respiration', 'placement', 'etendue', 'styles', 'vocalises', 'chanter', 'chanter/ode', 'chansons', 'chansons/nouvelle', 'chansons/c1', 'enregistrements'].map((x) => '/espace/' + x)];
 let echecs = 0, total = 0;
 const erreurs = [];
 async function etape(nom, fn) {
